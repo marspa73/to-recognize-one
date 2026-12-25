@@ -1,15 +1,23 @@
 cff-version: 1.2.0
-message: "Unpublished working draft. The DOI is reserved. Please cite the paper after release."
-title: "To recognize one, we must count to two."
+message: "Please cite the paper using the DOI below."
+title: "To recognize one, we must count to two. Lean proof and verification scripts"
 type: software
+license: MIT
 authors:
   - family-names: "Španěl"
     given-names: "Marek"
+repository-code: "https://github.com/marspa73/to-recognize-one"
+url: "https://doi.org/10.5281/zenodo.25613490"
 preferred-citation:
-  type: unpublished
+  type: generic
+  status: preprint
   title: "To recognize one, we must count to two."
   authors:
     - family-names: "Španěl"
       given-names: "Marek"
-  year: 2026
   doi: "10.5281/zenodo.25613490"
+  year: 2026
+  url: "https://zenodo.org/records/25613490"
+  publisher:
+    name: "Zenodo"
+  license: CC-BY-4.0

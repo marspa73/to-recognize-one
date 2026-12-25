@@ -3,7 +3,6 @@
   "title": "To recognize one, we must count to two.",
   "author": "Marek Španěl",
   "doi": "10.5281/zenodo.25613490",
-  "doi_status": "reserved",
   "scope": "Nonempty magmas, positive integral caps, nonempty finite multisets. Recognition is parameter-free. The uniform ranks five, four and three are upper bounds. Exact minima refer to the two examples.",
   "lines": "One-based inclusive UTF-8 source line numbers. Paper ranges refer to the LaTeX source. Proof entries refer to the attachment, audit entries to the separate checks.",
   "main": {
@@ -14,13 +13,16 @@
       "ToRecognizeOne.three",
       "ToRecognizeOne.recovery",
       "ToRecognizeOne.quantifiers",
+      "ToRecognizeOne.joint23",
       "ToRecognizeOne.seven"
     ],
     "audit": [
       "Printed.bounds",
       "PaperAudit.recovery",
       "Printed.threeLetters",
-      "Printed.sevenLetters"
+      "Printed.joint23",
+      "Printed.sevenLetters",
+      "Printed.adjoined"
     ]
   },
   "paper": {
@@ -28,15 +30,15 @@
     "sha256": "49286ae802d4611dcea0dd4f8917b465fab2c97c38b77abf19158b509e4da023",
     "pdf": {
       "path": "To-Recognize-One.pdf",
-      "sha256": "15c04896462b5c25d87bab35b0d60c68208694c9cf9ffc6c55a404195cb401a0"
+      "sha256": "48448ae7430062bacbf0e777b9cbbf7c611226b10c0194db9825c173526885c9"
     },
     "license": "CC-BY-4.0",
     "license_file": "LICENSE-CC-BY-4.0"
   },
   "lean": {
     "path": "ToRecognizeOne.lean",
-    "sha256": "a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36",
-    "axiom_reports": 321,
+    "sha256": "1c4a1263299a5d45b7cef0299a8b5de100415397ba716dd8dac45a1b6709dda6",
+    "axiom_reports": 322,
     "toolchain": "leanprover/lean4:v4.19.0",
     "imports": [
       "Init"
@@ -99,8 +101,8 @@
       },
       {
         "path": "audit/Printed.lean",
-        "sha256": "d5422c4411004e2690b0ab9a7a0d5cd18acac54cefb2f6a615926e25f694a273",
-        "axiom_reports": 7
+        "sha256": "a2b8c5609b443fe00ae842e9c497b59cf8d0c18b0ebf9f3cc8b6aa9ab68998b1",
+        "axiom_reports": 10
       },
       {
         "path": "audit/QuantifierAudit.lean",
@@ -145,11 +147,11 @@
     ],
     "replay": {
       "path": "audit/Kernel.lean",
-      "sha256": "4be7e4077e7af42d38a48a5bc687cd18b3d7a7c2ceea75ccb0f840abaf879fac"
+      "sha256": "664f67ea86131487ca297ea931aac9882794a29db3244a5cd918aeed0d2ad24f"
     },
     "log": {
       "path": "audit/replay.log",
-      "sha256": "184bfdde4f421cf8a4f92daa713a8b856dfc90277c23c3df0a291ee2345319b3"
+      "sha256": "a0b12f193b9913886bf1a206d12e1e5aa99ca3f8f180750d7e0b505f5b5f90eb"
     }
   },
   "sections": [
@@ -258,18 +260,20 @@
     {
       "claim": "The three-element semigroup",
       "paper_lines": [38, 40],
-      "statement": "For cc = c and all other products zero, the least rank and total quantifier count are both two at caps 2 and 3, and both one for each fixed k ≥ 4.",
+      "statement": "For cc = c and all other products zero, the least rank and total quantifier count are both two at caps 2 and 3 separately or together, and both one for each fixed k ≥ 4.",
       "proof": [
         "RankLower.s",
         "RankLower.semigroup",
         "ToRecognizeOne.exactRank",
         "ToRecognizeOne.quantifiers",
+        "ToRecognizeOne.joint23",
         "Economy.best",
         "Economy.minimalTwo",
         "Economy.minimalOne"
       ],
       "audit": [
         "Printed.threeLetters",
+        "Printed.joint23",
         "Printed.best",
         "Exact.exactRanks",
         "QuantifierAudit.printedMinima"
@@ -310,6 +314,8 @@
         "TableAudit.times",
         "TableAudit.table",
         "Printed.sevenLetters",
+        "Printed.renameBest",
+        "Printed.adjoined",
         "UnitAudit.seven"
       ]
     },
@@ -358,19 +364,19 @@
   "declarations": {
     "H3.Alphabet.pairs": {
       "path": "ToRecognizeOne.lean",
-      "lines": [16, 17],
+      "lines": [18, 19],
       "kind": "def",
       "uses": []
     },
     "H3.Alphabet.counts": {
       "path": "ToRecognizeOne.lean",
-      "lines": [18, 19],
+      "lines": [20, 21],
       "kind": "def",
       "uses": []
     },
     "H3.Alphabet.presents": {
       "path": "ToRecognizeOne.lean",
-      "lines": [20, 25],
+      "lines": [22, 27],
       "kind": "def",
       "uses": [
         "H3.Alphabet.counts",
@@ -379,7 +385,7 @@
     },
     "H3.Alphabet.Carrier": {
       "path": "ToRecognizeOne.lean",
-      "lines": [27, 28],
+      "lines": [29, 30],
       "kind": "def",
       "uses": [
         "H3.Alphabet.counts"
@@ -387,19 +393,19 @@
     },
     "H3.Alphabet.letter": {
       "path": "ToRecognizeOne.lean",
-      "lines": [29, 30],
+      "lines": [31, 32],
       "kind": "def",
       "uses": []
     },
     "H3.Alphabet.isom": {
       "path": "ToRecognizeOne.lean",
-      "lines": [31, 32],
+      "lines": [33, 34],
       "kind": "def",
       "uses": []
     },
     "H3.Alphabet.lengthMono": {
       "path": "ToRecognizeOne.lean",
-      "lines": [38, 56],
+      "lines": [40, 58],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -410,7 +416,7 @@
     },
     "H3.Alphabet.tightCounts": {
       "path": "ToRecognizeOne.lean",
-      "lines": [58, 72],
+      "lines": [60, 74],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -423,7 +429,7 @@
     },
     "H3.Alphabet.trimCount": {
       "path": "ToRecognizeOne.lean",
-      "lines": [78, 92],
+      "lines": [80, 94],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -433,7 +439,7 @@
     },
     "H3.Alphabet.trimMem": {
       "path": "ToRecognizeOne.lean",
-      "lines": [94, 97],
+      "lines": [96, 99],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -446,7 +452,7 @@
     },
     "H3.Alphabet.trimNonempty": {
       "path": "ToRecognizeOne.lean",
-      "lines": [99, 102],
+      "lines": [101, 104],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -459,7 +465,7 @@
     },
     "H3.Alphabet.countMap": {
       "path": "ToRecognizeOne.lean",
-      "lines": [120, 126],
+      "lines": [122, 128],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -468,7 +474,7 @@
     },
     "H3.Alphabet.mapAtLeast": {
       "path": "ToRecognizeOne.lean",
-      "lines": [128, 133],
+      "lines": [130, 135],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -480,7 +486,7 @@
     },
     "H3.Alphabet.mapLe": {
       "path": "ToRecognizeOne.lean",
-      "lines": [135, 155],
+      "lines": [137, 157],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -496,7 +502,7 @@
     },
     "H3.Alphabet.mapSame": {
       "path": "ToRecognizeOne.lean",
-      "lines": [157, 160],
+      "lines": [159, 162],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -510,7 +516,7 @@
     },
     "H3.Alphabet.appendSame": {
       "path": "ToRecognizeOne.lean",
-      "lines": [162, 170],
+      "lines": [164, 172],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -522,7 +528,7 @@
     },
     "H3.Alphabet.pairLength": {
       "path": "ToRecognizeOne.lean",
-      "lines": [173, 179],
+      "lines": [175, 181],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -533,7 +539,7 @@
     },
     "H3.Alphabet.pairNe": {
       "path": "ToRecognizeOne.lean",
-      "lines": [182, 185],
+      "lines": [184, 187],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -545,7 +551,7 @@
     },
     "H3.Alphabet.pairLeft": {
       "path": "ToRecognizeOne.lean",
-      "lines": [205, 207],
+      "lines": [207, 209],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -556,7 +562,7 @@
     },
     "H3.Alphabet.pairRight": {
       "path": "ToRecognizeOne.lean",
-      "lines": [209, 221],
+      "lines": [211, 223],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -569,7 +575,7 @@
     },
     "H3.Alphabet.pairAtom": {
       "path": "ToRecognizeOne.lean",
-      "lines": [224, 230],
+      "lines": [226, 232],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -578,7 +584,7 @@
     },
     "H3.Alphabet.atomPair": {
       "path": "ToRecognizeOne.lean",
-      "lines": [233, 234],
+      "lines": [235, 236],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -589,7 +595,7 @@
     },
     "H3.Alphabet.pairSame": {
       "path": "ToRecognizeOne.lean",
-      "lines": [236, 257],
+      "lines": [238, 259],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -607,7 +613,7 @@
     },
     "H3.Alphabet.pairMem": {
       "path": "ToRecognizeOne.lean",
-      "lines": [260, 262],
+      "lines": [262, 264],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -619,7 +625,7 @@
     },
     "H3.Alphabet.rawSpec": {
       "path": "ToRecognizeOne.lean",
-      "lines": [284, 285],
+      "lines": [286, 287],
       "kind": "theorem",
       "axioms": [
         "Classical.choice"
@@ -631,7 +637,7 @@
     },
     "H3.Alphabet.multiply": {
       "path": "ToRecognizeOne.lean",
-      "lines": [287, 288],
+      "lines": [289, 290],
       "kind": "def",
       "uses": [
         "H3.Alphabet.Carrier",
@@ -641,7 +647,7 @@
     },
     "H3.Alphabet.enc": {
       "path": "ToRecognizeOne.lean",
-      "lines": [290, 291],
+      "lines": [292, 293],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -653,7 +659,7 @@
     },
     "H3.Alphabet.make": {
       "path": "ToRecognizeOne.lean",
-      "lines": [293, 312],
+      "lines": [295, 314],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -674,7 +680,7 @@
     },
     "H3.Alphabet.presents.agree": {
       "path": "ToRecognizeOne.lean",
-      "lines": [314, 316],
+      "lines": [316, 318],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -685,7 +691,7 @@
     },
     "H3.Alphabet.presents.mix": {
       "path": "ToRecognizeOne.lean",
-      "lines": [318, 320],
+      "lines": [320, 322],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -696,7 +702,7 @@
     },
     "H3.Alphabet.presents.one": {
       "path": "ToRecognizeOne.lean",
-      "lines": [322, 324],
+      "lines": [324, 326],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -708,7 +714,7 @@
     },
     "H3.Alphabet.presents.single": {
       "path": "ToRecognizeOne.lean",
-      "lines": [326, 332],
+      "lines": [328, 334],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -722,7 +728,7 @@
     },
     "H3.Alphabet.presents.ne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [357, 358],
+      "lines": [359, 360],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -738,7 +744,7 @@
     },
     "H3.Alphabet.presents.back": {
       "path": "ToRecognizeOne.lean",
-      "lines": [360, 368],
+      "lines": [362, 370],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -756,7 +762,7 @@
     },
     "H3.Alphabet.presents.bound": {
       "path": "ToRecognizeOne.lean",
-      "lines": [370, 374],
+      "lines": [372, 376],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -772,7 +778,7 @@
     },
     "H3.Alphabet.presents.eval": {
       "path": "ToRecognizeOne.lean",
-      "lines": [376, 379],
+      "lines": [378, 381],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -791,7 +797,7 @@
     },
     "H3.Alphabet.presents.ext": {
       "path": "ToRecognizeOne.lean",
-      "lines": [381, 385],
+      "lines": [383, 387],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -809,7 +815,7 @@
     },
     "H3.Alphabet.presents.pos": {
       "path": "ToRecognizeOne.lean",
-      "lines": [387, 390],
+      "lines": [389, 392],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -825,7 +831,7 @@
     },
     "H3.Alphabet.presents.mem": {
       "path": "ToRecognizeOne.lean",
-      "lines": [392, 396],
+      "lines": [394, 398],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -841,7 +847,7 @@
     },
     "H3.Alphabet.presents.atSingle": {
       "path": "ToRecognizeOne.lean",
-      "lines": [398, 406],
+      "lines": [400, 408],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -857,7 +863,7 @@
     },
     "H3.Alphabet.presents.weightEq": {
       "path": "ToRecognizeOne.lean",
-      "lines": [408, 410],
+      "lines": [410, 412],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -874,7 +880,7 @@
     },
     "H3.Alphabet.oneList": {
       "path": "ToRecognizeOne.lean",
-      "lines": [432, 437],
+      "lines": [434, 439],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -885,7 +891,7 @@
     },
     "H3.Alphabet.presents.singleCount": {
       "path": "ToRecognizeOne.lean",
-      "lines": [439, 456],
+      "lines": [441, 458],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -903,7 +909,7 @@
     },
     "H3.Alphabet.presents.singleProd": {
       "path": "ToRecognizeOne.lean",
-      "lines": [458, 471],
+      "lines": [460, 473],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -923,7 +929,7 @@
     },
     "H3.Alphabet.presents.inProd": {
       "path": "ToRecognizeOne.lean",
-      "lines": [473, 479],
+      "lines": [475, 481],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -942,7 +948,7 @@
     },
     "H3.Alphabet.presents.inLeft": {
       "path": "ToRecognizeOne.lean",
-      "lines": [481, 484],
+      "lines": [483, 486],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -959,7 +965,7 @@
     },
     "H3.Alphabet.presents.inRight": {
       "path": "ToRecognizeOne.lean",
-      "lines": [486, 489],
+      "lines": [488, 491],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -976,7 +982,7 @@
     },
     "H3.Alphabet.presents.addN": {
       "path": "ToRecognizeOne.lean",
-      "lines": [510, 514],
+      "lines": [512, 516],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -993,7 +999,7 @@
     },
     "H3.Alphabet.presents.join": {
       "path": "ToRecognizeOne.lean",
-      "lines": [516, 522],
+      "lines": [518, 524],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1011,7 +1017,7 @@
     },
     "H3.Alphabet.presents.assoc": {
       "path": "ToRecognizeOne.lean",
-      "lines": [524, 529],
+      "lines": [526, 531],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1028,7 +1034,7 @@
     },
     "H3.Alphabet.presents.distL": {
       "path": "ToRecognizeOne.lean",
-      "lines": [531, 539],
+      "lines": [533, 541],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1048,7 +1054,7 @@
     },
     "H3.Alphabet.presents.distR": {
       "path": "ToRecognizeOne.lean",
-      "lines": [541, 547],
+      "lines": [543, 549],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1067,7 +1073,7 @@
     },
     "H3.Alphabet.presents.parts": {
       "path": "ToRecognizeOne.lean",
-      "lines": [549, 559],
+      "lines": [551, 561],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1084,7 +1090,7 @@
     },
     "H3.Alphabet.presents.casesAdd": {
       "path": "ToRecognizeOne.lean",
-      "lines": [577, 589],
+      "lines": [579, 591],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1100,7 +1106,7 @@
     },
     "H3.Alphabet.presents.partMem": {
       "path": "ToRecognizeOne.lean",
-      "lines": [591, 595],
+      "lines": [593, 597],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1116,7 +1122,7 @@
     },
     "H3.Alphabet.presents.split": {
       "path": "ToRecognizeOne.lean",
-      "lines": [597, 614],
+      "lines": [599, 616],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1135,7 +1141,7 @@
     },
     "H3.Alphabet.presents.singleBack": {
       "path": "ToRecognizeOne.lean",
-      "lines": [616, 619],
+      "lines": [618, 621],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1151,7 +1157,7 @@
     },
     "H3.Alphabet.presents.unitPos": {
       "path": "ToRecognizeOne.lean",
-      "lines": [621, 623],
+      "lines": [623, 625],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1167,21 +1173,21 @@
     },
     "H3.Alphabet.Central.left": {
       "path": "ToRecognizeOne.lean",
-      "lines": [647, 648],
+      "lines": [649, 650],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "H3.Alphabet.Central.right": {
       "path": "ToRecognizeOne.lean",
-      "lines": [650, 651],
+      "lines": [652, 653],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "H3.Alphabet.Central.prod": {
       "path": "ToRecognizeOne.lean",
-      "lines": [653, 655],
+      "lines": [655, 657],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -1190,7 +1196,7 @@
     },
     "H3.Alphabet.Central.row": {
       "path": "ToRecognizeOne.lean",
-      "lines": [657, 660],
+      "lines": [659, 662],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -1199,7 +1205,7 @@
     },
     "H3.Alphabet.Central.comp": {
       "path": "ToRecognizeOne.lean",
-      "lines": [662, 666],
+      "lines": [664, 668],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -1209,7 +1215,7 @@
     },
     "H3.Alphabet.Central.comm": {
       "path": "ToRecognizeOne.lean",
-      "lines": [668, 671],
+      "lines": [670, 673],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -1219,7 +1225,7 @@
     },
     "H3.Alphabet.Central.plus": {
       "path": "ToRecognizeOne.lean",
-      "lines": [673, 680],
+      "lines": [675, 682],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1238,7 +1244,7 @@
     },
     "H3.Alphabet.Central.rowSum": {
       "path": "ToRecognizeOne.lean",
-      "lines": [682, 687],
+      "lines": [684, 689],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1255,14 +1261,14 @@
     },
     "H3.Alphabet.Central.unit": {
       "path": "ToRecognizeOne.lean",
-      "lines": [689, 689],
+      "lines": [691, 691],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "H3.Alphabet.presents.copyN": {
       "path": "ToRecognizeOne.lean",
-      "lines": [716, 723],
+      "lines": [718, 725],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1279,7 +1285,7 @@
     },
     "H3.Alphabet.presents.copiesCenter": {
       "path": "ToRecognizeOne.lean",
-      "lines": [725, 729],
+      "lines": [727, 731],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1296,7 +1302,7 @@
     },
     "H3.Alphabet.presents.center": {
       "path": "ToRecognizeOne.lean",
-      "lines": [731, 731],
+      "lines": [733, 733],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1312,7 +1318,7 @@
     },
     "H3.Alphabet.presents.filled": {
       "path": "ToRecognizeOne.lean",
-      "lines": [733, 742],
+      "lines": [735, 744],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1328,7 +1334,7 @@
     },
     "H3.Alphabet.presents.fillMem": {
       "path": "ToRecognizeOne.lean",
-      "lines": [744, 748],
+      "lines": [746, 750],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1344,7 +1350,7 @@
     },
     "H3.Alphabet.presents.fillTwice": {
       "path": "ToRecognizeOne.lean",
-      "lines": [750, 756],
+      "lines": [752, 758],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1362,7 +1368,7 @@
     },
     "H3.Alphabet.presents.fillDouble": {
       "path": "ToRecognizeOne.lean",
-      "lines": [758, 763],
+      "lines": [760, 765],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1380,7 +1386,7 @@
     },
     "H3.Alphabet.presents.full": {
       "path": "ToRecognizeOne.lean",
-      "lines": [765, 772],
+      "lines": [767, 774],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1398,7 +1404,7 @@
     },
     "H3.Alphabet.presents.fillPlus": {
       "path": "ToRecognizeOne.lean",
-      "lines": [774, 780],
+      "lines": [776, 782],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1416,7 +1422,7 @@
     },
     "H3.Alphabet.presents.fillEq": {
       "path": "ToRecognizeOne.lean",
-      "lines": [804, 809],
+      "lines": [806, 811],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1433,7 +1439,7 @@
     },
     "H3.Alphabet.presents.fillMono": {
       "path": "ToRecognizeOne.lean",
-      "lines": [811, 814],
+      "lines": [813, 816],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1449,7 +1455,7 @@
     },
     "H3.Alphabet.presents.filledSingle": {
       "path": "ToRecognizeOne.lean",
-      "lines": [816, 821],
+      "lines": [818, 823],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1466,7 +1472,7 @@
     },
     "H3.Alphabet.presents.filledInj": {
       "path": "ToRecognizeOne.lean",
-      "lines": [823, 825],
+      "lines": [825, 827],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1484,7 +1490,7 @@
     },
     "H3.Alphabet.presents.belowProd": {
       "path": "ToRecognizeOne.lean",
-      "lines": [827, 831],
+      "lines": [829, 833],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1500,7 +1506,7 @@
     },
     "H3.Alphabet.presents.belowSum": {
       "path": "ToRecognizeOne.lean",
-      "lines": [833, 838],
+      "lines": [835, 840],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1517,7 +1523,7 @@
     },
     "H3.Alphabet.presents.toFull": {
       "path": "ToRecognizeOne.lean",
-      "lines": [840, 848],
+      "lines": [842, 850],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1535,7 +1541,7 @@
     },
     "H3.Alphabet.presents.rowAll": {
       "path": "ToRecognizeOne.lean",
-      "lines": [867, 878],
+      "lines": [869, 880],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1555,7 +1561,7 @@
     },
     "H3.Alphabet.presents.colAll": {
       "path": "ToRecognizeOne.lean",
-      "lines": [880, 891],
+      "lines": [882, 893],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1575,7 +1581,7 @@
     },
     "H3.Alphabet.presents.rowDown": {
       "path": "ToRecognizeOne.lean",
-      "lines": [893, 899],
+      "lines": [895, 901],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1592,7 +1598,7 @@
     },
     "H3.Alphabet.presents.colDown": {
       "path": "ToRecognizeOne.lean",
-      "lines": [901, 907],
+      "lines": [903, 909],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1609,7 +1615,7 @@
     },
     "H3.Alphabet.leastValue": {
       "path": "ToRecognizeOne.lean",
-      "lines": [923, 938],
+      "lines": [925, 940],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1620,7 +1626,7 @@
     },
     "H3.Alphabet.presents.rowSmaller": {
       "path": "ToRecognizeOne.lean",
-      "lines": [940, 944],
+      "lines": [942, 946],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1637,7 +1643,7 @@
     },
     "H3.Alphabet.Central.least": {
       "path": "ToRecognizeOne.lean",
-      "lines": [946, 984],
+      "lines": [948, 986],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1663,7 +1669,7 @@
     },
     "H3.Alphabet.Central.expandL": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1001, 1003],
+      "lines": [1003, 1005],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1680,7 +1686,7 @@
     },
     "H3.Alphabet.Central.expandR": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1005, 1007],
+      "lines": [1007, 1009],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1697,7 +1703,7 @@
     },
     "H3.Alphabet.Central.transfer": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1009, 1021],
+      "lines": [1011, 1023],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1716,7 +1722,7 @@
     },
     "H3.Alphabet.Central.fixedOn": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1023, 1046],
+      "lines": [1025, 1048],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1739,7 +1745,7 @@
     },
     "H3.Alphabet.Central.hits": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1064, 1081],
+      "lines": [1066, 1083],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1759,7 +1765,7 @@
     },
     "H3.Alphabet.presents.prodPair": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1083, 1084],
+      "lines": [1085, 1086],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -1771,7 +1777,7 @@
     },
     "H3.Alphabet.Central.noRise": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1086, 1099],
+      "lines": [1088, 1101],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1792,7 +1798,7 @@
     },
     "H3.Alphabet.Central.byLetter": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1101, 1106],
+      "lines": [1103, 1108],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1809,7 +1815,7 @@
     },
     "H3.Alphabet.presents.centralBoth": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1125, 1127],
+      "lines": [1127, 1129],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1827,7 +1833,7 @@
     },
     "H3.Alphabet.presents.leftBoth": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1129, 1132],
+      "lines": [1131, 1134],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1844,7 +1850,7 @@
     },
     "H3.Alphabet.presents.afterLeft": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1134, 1136],
+      "lines": [1136, 1138],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1863,7 +1869,7 @@
     },
     "H3.Alphabet.presents.afterBoth": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1138, 1146],
+      "lines": [1140, 1148],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1885,7 +1891,7 @@
     },
     "H3.Alphabet.presents.idemBoth": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1148, 1153],
+      "lines": [1150, 1155],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1905,7 +1911,7 @@
     },
     "H3.Alphabet.presents.oneColor": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1170, 1177],
+      "lines": [1172, 1179],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1922,7 +1928,7 @@
     },
     "H3.Alphabet.presents.solid": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1179, 1218],
+      "lines": [1181, 1220],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1950,7 +1956,7 @@
     },
     "H3.Alphabet.presents.noFixed": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1232, 1265],
+      "lines": [1234, 1267],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -1984,7 +1990,7 @@
     },
     "H3.Alphabet.presents.witness": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1267, 1282],
+      "lines": [1269, 1284],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2009,7 +2015,7 @@
     },
     "H3.Alphabet.presents.cross": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1299, 1310],
+      "lines": [1301, 1312],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2031,7 +2037,7 @@
     },
     "H3.Alphabet.presents.supply": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1312, 1316],
+      "lines": [1314, 1318],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2048,7 +2054,7 @@
     },
     "H3.Alphabet.presents.thin": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1318, 1330],
+      "lines": [1320, 1332],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2069,7 +2075,7 @@
     },
     "H3.Alphabet.presents.prodN": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1332, 1336],
+      "lines": [1334, 1338],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2089,7 +2095,7 @@
     },
     "H3.Alphabet.presents.rightN": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1338, 1342],
+      "lines": [1340, 1344],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2109,7 +2115,7 @@
     },
     "H3.Alphabet.presents.small": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1361, 1370],
+      "lines": [1363, 1372],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2127,7 +2133,7 @@
     },
     "H3.Alphabet.presents.rigid": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1372, 1383],
+      "lines": [1374, 1385],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2146,7 +2152,7 @@
     },
     "H3.Alphabet.presents.monoThin": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1385, 1389],
+      "lines": [1387, 1391],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2161,7 +2167,7 @@
     },
     "H3.Alphabet.presents.unitRow": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1391, 1403],
+      "lines": [1393, 1405],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2182,7 +2188,7 @@
     },
     "H3.Alphabet.presents.sameRow": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1419, 1427],
+      "lines": [1421, 1429],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2201,7 +2207,7 @@
     },
     "H3.Alphabet.presents.uniform": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1429, 1449],
+      "lines": [1431, 1451],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2222,7 +2228,7 @@
     },
     "H3.Alphabet.presents.onlyOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1451, 1474],
+      "lines": [1453, 1476],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2244,7 +2250,7 @@
     },
     "H3.Alphabet.presents.forward": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1476, 1497],
+      "lines": [1478, 1499],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2267,7 +2273,7 @@
     },
     "H3.Alphabet.presents.common": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1513, 1544],
+      "lines": [1515, 1546],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2295,7 +2301,7 @@
     },
     "H3.Alphabet.presents.peak": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1546, 1559],
+      "lines": [1548, 1561],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2315,7 +2321,7 @@
     },
     "H3.Alphabet.presents.copyFill": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1573, 1579],
+      "lines": [1575, 1581],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2331,7 +2337,7 @@
     },
     "H3.Alphabet.presents.number": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1581, 1584],
+      "lines": [1583, 1586],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2348,7 +2354,7 @@
     },
     "H3.Alphabet.presents.fiberUnique": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1586, 1596],
+      "lines": [1588, 1598],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2366,7 +2372,7 @@
     },
     "H3.Alphabet.presents.injection": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1598, 1625],
+      "lines": [1600, 1627],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2391,7 +2397,7 @@
     },
     "H3.Alphabet.finiteCmp": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1641, 1667],
+      "lines": [1643, 1669],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -2401,7 +2407,7 @@
     },
     "H3.Alphabet.presents.le": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1669, 1672],
+      "lines": [1671, 1674],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2416,7 +2422,7 @@
     },
     "H3.Alphabet.presents.caps": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1674, 1676],
+      "lines": [1676, 1678],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2431,7 +2437,7 @@
     },
     "H3.Alphabet.presents.two": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1678, 1682],
+      "lines": [1680, 1684],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2445,7 +2451,7 @@
     },
     "H3.Alphabet.isom.inj": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1700, 1701],
+      "lines": [1702, 1703],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -2454,7 +2460,7 @@
     },
     "H3.Alphabet.isom.carry": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1703, 1713],
+      "lines": [1705, 1715],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -2469,7 +2475,7 @@
     },
     "H3.Alphabet.isom.reflect": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1715, 1725],
+      "lines": [1717, 1727],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2488,7 +2494,7 @@
     },
     "H3.Alphabet.isom.restriction": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1727, 1748],
+      "lines": [1729, 1750],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2508,7 +2514,7 @@
     },
     "H3.Alphabet.wellDefined": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1760, 1763],
+      "lines": [1762, 1765],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2523,7 +2529,7 @@
     },
     "H3.Alphabet.canonical": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1765, 1769],
+      "lines": [1767, 1771],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2541,7 +2547,7 @@
     },
     "H3.Alphabet.forward": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1771, 1777],
+      "lines": [1773, 1779],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2556,7 +2562,7 @@
     },
     "H3.Alphabet.caps": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1779, 1784],
+      "lines": [1781, 1786],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2570,7 +2576,7 @@
     },
     "H3.Alphabet.reflection": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1786, 1792],
+      "lines": [1788, 1794],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2586,7 +2592,7 @@
     },
     "H3.Alphabet.equality": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1794, 1800],
+      "lines": [1796, 1802],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2603,7 +2609,7 @@
     },
     "H3.Alphabet.recover": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1802, 1809],
+      "lines": [1804, 1811],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2618,13 +2624,13 @@
     },
     "H3.Oracle.Term": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1825, 1827],
+      "lines": [1827, 1829],
       "kind": "inductive",
       "uses": []
     },
     "H3.Oracle.Sentence": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1829, 1835],
+      "lines": [1831, 1837],
       "kind": "inductive",
       "uses": [
         "H3.Oracle.Term"
@@ -2632,7 +2638,7 @@
     },
     "H3.Oracle.Sentence.scope": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1845, 1849],
+      "lines": [1847, 1851],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -2641,7 +2647,7 @@
     },
     "H3.Oracle.Sentence.depth": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1851, 1855],
+      "lines": [1853, 1857],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -2650,7 +2656,7 @@
     },
     "H3.Oracle.Sentence.read": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1860, 1866],
+      "lines": [1862, 1868],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -2659,7 +2665,7 @@
     },
     "H3.Oracle.binding": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1868, 1869],
+      "lines": [1870, 1871],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -2668,7 +2674,7 @@
     },
     "H3.Oracle.other": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1871, 1872],
+      "lines": [1873, 1874],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -2677,7 +2683,7 @@
     },
     "H3.Oracle.fullLetters": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1907, 1911],
+      "lines": [1909, 1913],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2694,7 +2700,7 @@
     },
     "H3.Oracle.under": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1930, 1938],
+      "lines": [1932, 1940],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2713,7 +2719,7 @@
     },
     "H3.Oracle.total": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1940, 1948],
+      "lines": [1942, 1950],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2729,7 +2735,7 @@
     },
     "H3.Oracle.tied": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1950, 1965],
+      "lines": [1952, 1967],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2747,7 +2753,7 @@
     },
     "H3.Oracle.many": {
       "path": "ToRecognizeOne.lean",
-      "lines": [1979, 1999],
+      "lines": [1981, 2001],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2773,7 +2779,7 @@
     },
     "H3.Oracle.nextSlot": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2001, 2008],
+      "lines": [2003, 2010],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2791,7 +2797,7 @@
     },
     "H3.Oracle.falls": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2010, 2015],
+      "lines": [2012, 2017],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2808,7 +2814,7 @@
     },
     "H3.Oracle.liftRow": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2044, 2071],
+      "lines": [2046, 2073],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2829,7 +2835,7 @@
     },
     "H3.Oracle.twins": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2073, 2093],
+      "lines": [2075, 2095],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2846,7 +2852,7 @@
     },
     "H3.Oracle.sat": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2106, 2115],
+      "lines": [2108, 2117],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2866,7 +2872,7 @@
     },
     "H3.Oracle.sameValue": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2117, 2123],
+      "lines": [2119, 2125],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2885,7 +2891,7 @@
     },
     "H3.Oracle.richColumn": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2140, 2152],
+      "lines": [2142, 2154],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2905,7 +2911,7 @@
     },
     "H3.Oracle.richSame": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2154, 2162],
+      "lines": [2156, 2164],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2924,7 +2930,7 @@
     },
     "H3.Oracle.richUniform": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2164, 2184],
+      "lines": [2166, 2186],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2945,7 +2951,7 @@
     },
     "H3.Oracle.richAlone": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2186, 2209],
+      "lines": [2188, 2211],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2966,7 +2972,7 @@
     },
     "H3.Oracle.numbers": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2224, 2237],
+      "lines": [2226, 2239],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -2984,7 +2990,7 @@
     },
     "RankFive.marked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2309, 2353],
+      "lines": [2311, 2355],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3020,7 +3026,7 @@
     },
     "RankFive.unmarked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2440, 2463],
+      "lines": [2442, 2465],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3050,7 +3056,7 @@
     },
     "RankFive.criterionFive": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2541, 2546],
+      "lines": [2543, 2548],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3089,7 +3095,7 @@
     },
     "RankFive.formula": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2585, 2587],
+      "lines": [2587, 2589],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -3098,7 +3104,7 @@
     },
     "RankFive.rank": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2589, 2589],
+      "lines": [2591, 2591],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3108,7 +3114,7 @@
     },
     "RankFive.scope": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2591, 2592],
+      "lines": [2593, 2594],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3118,7 +3124,7 @@
     },
     "RankFive.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2594, 2596],
+      "lines": [2596, 2598],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3128,7 +3134,7 @@
     },
     "RankFive.recognize": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2598, 2599],
+      "lines": [2600, 2601],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3146,7 +3152,7 @@
     },
     "H3.Oracle.query": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2614, 2614],
+      "lines": [2616, 2616],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -3155,7 +3161,7 @@
     },
     "H3.Threshold.preservesTerm": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2651, 2656],
+      "lines": [2653, 2658],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3165,7 +3171,7 @@
     },
     "H3.Threshold.substMap": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2658, 2664],
+      "lines": [2660, 2666],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -3178,7 +3184,7 @@
     },
     "H3.Threshold.preserves": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2666, 2702],
+      "lines": [2668, 2704],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -3196,7 +3202,7 @@
     },
     "H3.Threshold.model": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2716, 2717],
+      "lines": [2718, 2719],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3213,7 +3219,7 @@
     },
     "H3.Threshold.constantTable": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2719, 2736],
+      "lines": [2721, 2738],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3236,7 +3242,7 @@
     },
     "H3.Threshold.pairNotSingle": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2738, 2750],
+      "lines": [2740, 2752],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3257,7 +3263,7 @@
     },
     "H3.Threshold.swapSmall": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2757, 2759],
+      "lines": [2759, 2761],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3271,7 +3277,7 @@
     },
     "H3.Threshold.swapLarge": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2761, 2765],
+      "lines": [2763, 2767],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3286,7 +3292,7 @@
     },
     "H3.Threshold.twice": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2767, 2774],
+      "lines": [2769, 2776],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3302,7 +3308,7 @@
     },
     "H3.Threshold.symmetry": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2776, 2784],
+      "lines": [2778, 2786],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3323,7 +3329,7 @@
     },
     "H3.Threshold.indistinguishable": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2802, 2806],
+      "lines": [2804, 2808],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3343,7 +3349,7 @@
     },
     "H3.Threshold.noDefinition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2808, 2812],
+      "lines": [2810, 2814],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3364,7 +3370,7 @@
     },
     "H3.Threshold.noSymmetryRequirement": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2814, 2819],
+      "lines": [2816, 2821],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3384,7 +3390,7 @@
     },
     "H3.Threshold.readsCounts": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2821, 2830],
+      "lines": [2823, 2832],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3409,7 +3415,7 @@
     },
     "H3.Threshold.enough": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2832, 2836],
+      "lines": [2834, 2838],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3433,7 +3439,7 @@
     },
     "H3.Threshold.invariant": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2838, 2841],
+      "lines": [2840, 2843],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3453,7 +3459,7 @@
     },
     "H3.Threshold.powerTable": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2856, 2858],
+      "lines": [2858, 2860],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3471,7 +3477,7 @@
     },
     "H3.Threshold.noMark": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2860, 2863],
+      "lines": [2862, 2865],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3491,7 +3497,7 @@
     },
     "H3.Threshold.invisible": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2865, 2867],
+      "lines": [2867, 2869],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3509,7 +3515,7 @@
     },
     "H3.Threshold.universal": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2869, 2873],
+      "lines": [2871, 2875],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3527,7 +3533,7 @@
     },
     "H3.Threshold.sharpReading": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2875, 2881],
+      "lines": [2877, 2883],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3548,7 +3554,7 @@
     },
     "H3.Threshold.sharpSymmetry": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2883, 2889],
+      "lines": [2885, 2891],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3567,7 +3573,7 @@
     },
     "H3.Threshold.toRecognizeOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2891, 2893],
+      "lines": [2893, 2895],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3589,7 +3595,7 @@
     },
     "H3.Convolution.supportNodup": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2914, 2925],
+      "lines": [2916, 2927],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3604,7 +3610,7 @@
     },
     "H3.Convolution.inSupport": {
       "path": "ToRecognizeOne.lean",
-      "lines": [2927, 2932],
+      "lines": [2929, 2934],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3620,7 +3626,7 @@
     },
     "H3.Convolution.coefficient": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3000, 3021],
+      "lines": [3002, 3023],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3643,7 +3649,7 @@
     },
     "RankLower.oneRound": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3081, 3115],
+      "lines": [3083, 3117],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3659,13 +3665,13 @@
     },
     "RankLower.Sym": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3118, 3118],
+      "lines": [3120, 3120],
       "kind": "inductive",
       "uses": []
     },
     "RankLower.s": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3120, 3122],
+      "lines": [3122, 3124],
       "kind": "def",
       "uses": [
         "RankLower.Sym"
@@ -3673,7 +3679,7 @@
     },
     "RankLower.semigroup": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3124, 3129],
+      "lines": [3126, 3131],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3683,7 +3689,7 @@
     },
     "RankFour.passes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3159, 3176],
+      "lines": [3161, 3178],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3706,7 +3712,7 @@
     },
     "RankFour.observed": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3245, 3256],
+      "lines": [3247, 3258],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3722,7 +3728,7 @@
     },
     "RankFour.expand": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3297, 3315],
+      "lines": [3299, 3317],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3748,7 +3754,7 @@
     },
     "RankFour.idempotent": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3326, 3348],
+      "lines": [3328, 3350],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3777,7 +3783,7 @@
     },
     "RankFour.closed": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3350, 3365],
+      "lines": [3352, 3367],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3802,7 +3808,7 @@
     },
     "RankFour.byCode": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3393, 3434],
+      "lines": [3395, 3436],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3813,7 +3819,7 @@
     },
     "RankFour.minColumn": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3457, 3480],
+      "lines": [3459, 3482],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3833,7 +3839,7 @@
     },
     "RankFour.columnRich": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3494, 3521],
+      "lines": [3496, 3523],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3868,7 +3874,7 @@
     },
     "RankFour.criterion": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3523, 3527],
+      "lines": [3525, 3529],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3892,7 +3898,7 @@
     },
     "RankFour.formula": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3551, 3563],
+      "lines": [3553, 3565],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -3901,7 +3907,7 @@
     },
     "RankFour.rank": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3565, 3565],
+      "lines": [3567, 3567],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3911,7 +3917,7 @@
     },
     "RankFour.scope": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3567, 3567],
+      "lines": [3569, 3569],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -3921,7 +3927,7 @@
     },
     "RankFour.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3569, 3577],
+      "lines": [3571, 3579],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -3934,7 +3940,7 @@
     },
     "RankFour.recognizeWithColumn": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3579, 3581],
+      "lines": [3581, 3583],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3952,7 +3958,7 @@
     },
     "RankFour.recognize": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3583, 3587],
+      "lines": [3585, 3589],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -3972,7 +3978,7 @@
     },
     "RankFour.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3589, 3605],
+      "lines": [3591, 3607],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4002,7 +4008,7 @@
     },
     "RankFour.injectiveRich": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3644, 3685],
+      "lines": [3646, 3687],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4038,7 +4044,7 @@
     },
     "RankFour.recognizeWithInjection": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3687, 3694],
+      "lines": [3689, 3696],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4065,7 +4071,7 @@
     },
     "BothSides.opposite": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3728, 3743],
+      "lines": [3730, 3745],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4087,7 +4093,7 @@
     },
     "BothSides.interpretation": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3763, 3771],
+      "lines": [3765, 3773],
       "kind": "theorem",
       "axioms": [
         "propext"
@@ -4100,7 +4106,7 @@
     },
     "BothSides.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3773, 3773],
+      "lines": [3775, 3775],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -4110,7 +4116,7 @@
     },
     "BothSides.rankAndScope": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3775, 3777],
+      "lines": [3777, 3779],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4121,7 +4127,7 @@
     },
     "BothSides.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3779, 3781],
+      "lines": [3781, 3783],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -4139,7 +4145,7 @@
     },
     "BothSides.recognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3786, 3798],
+      "lines": [3788, 3800],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4168,7 +4174,7 @@
     },
     "BothSides.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3800, 3815],
+      "lines": [3802, 3817],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4197,7 +4203,7 @@
     },
     "OneSide.liftUnit": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3843, 3850],
+      "lines": [3845, 3852],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4215,7 +4221,7 @@
     },
     "OneSide.passes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3852, 3866],
+      "lines": [3854, 3868],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4238,7 +4244,7 @@
     },
     "OneSide.saturated": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3868, 3894],
+      "lines": [3870, 3896],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4265,7 +4271,7 @@
     },
     "OneSide.only": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3896, 3915],
+      "lines": [3898, 3917],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4294,7 +4300,7 @@
     },
     "OneSide.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3932, 3936],
+      "lines": [3934, 3938],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -4308,7 +4314,7 @@
     },
     "OneSide.sound": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3940, 3949],
+      "lines": [3942, 3951],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4328,7 +4334,7 @@
     },
     "OneSide.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3951, 3952],
+      "lines": [3953, 3954],
       "kind": "def",
       "uses": [
         "BothSides.test",
@@ -4338,7 +4344,7 @@
     },
     "OneSide.four": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3954, 3955],
+      "lines": [3956, 3957],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4349,7 +4355,7 @@
     },
     "OneSide.recognize": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3957, 3974],
+      "lines": [3959, 3976],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4375,7 +4381,7 @@
     },
     "OneSide.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [3976, 3992],
+      "lines": [3978, 3994],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4404,7 +4410,7 @@
     },
     "RankPair.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4037, 4044],
+      "lines": [4039, 4046],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -4413,7 +4419,7 @@
     },
     "RankPair.rankAndScope": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4046, 4047],
+      "lines": [4048, 4049],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4424,7 +4430,7 @@
     },
     "RankPair.read": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4049, 4050],
+      "lines": [4051, 4052],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4434,7 +4440,7 @@
     },
     "RankPair.noB": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4062, 4067],
+      "lines": [4064, 4069],
       "kind": "theorem",
       "uses": [
         "H3.Alphabet.counts",
@@ -4445,7 +4451,7 @@
     },
     "RankPair.sole": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4143, 4172],
+      "lines": [4145, 4174],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4472,7 +4478,7 @@
     },
     "RankPair.picked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4174, 4188],
+      "lines": [4176, 4190],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4494,7 +4500,7 @@
     },
     "RankPair.recognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4190, 4199],
+      "lines": [4192, 4201],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4515,7 +4521,7 @@
     },
     "RankPair.exampleLaws": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4203, 4212],
+      "lines": [4205, 4214],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4525,7 +4531,7 @@
     },
     "RankJump.existsVec": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4260, 4273],
+      "lines": [4262, 4275],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4543,7 +4549,7 @@
     },
     "RankJump.prod": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4296, 4300],
+      "lines": [4298, 4302],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4563,7 +4569,7 @@
     },
     "RankJump.rigid": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4423, 4448],
+      "lines": [4425, 4450],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4586,7 +4592,7 @@
     },
     "RankJump.root": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4451, 4473],
+      "lines": [4453, 4475],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4599,7 +4605,7 @@
     },
     "RankJump.existsPattern": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4487, 4501],
+      "lines": [4489, 4503],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4612,7 +4618,7 @@
     },
     "RankJump.zeroPass": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4503, 4517],
+      "lines": [4505, 4519],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4634,7 +4640,7 @@
     },
     "RankJump.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4523, 4553],
+      "lines": [4525, 4555],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4661,7 +4667,7 @@
     },
     "RankJump.syntaxOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4569, 4570],
+      "lines": [4571, 4572],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -4673,7 +4679,7 @@
     },
     "RankJump.recognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4572, 4585],
+      "lines": [4574, 4587],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4693,7 +4699,7 @@
     },
     "RankJump.validAt": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4632, 4649],
+      "lines": [4634, 4651],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4712,7 +4718,7 @@
     },
     "RankJump.responding": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4651, 4671],
+      "lines": [4653, 4673],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4732,35 +4738,35 @@
     },
     "RankJump.validTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4812, 4812],
+      "lines": [4814, 4814],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "RankJump.coverTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4814, 4815],
+      "lines": [4816, 4817],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "RankJump.validThree": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4817, 4817],
+      "lines": [4819, 4819],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "RankJump.coverThree": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4819, 4820],
+      "lines": [4821, 4822],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "RankJump.smallCaps": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4822, 4840],
+      "lines": [4824, 4842],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4787,7 +4793,7 @@
     },
     "RankJump.twinsOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4866, 4872],
+      "lines": [4868, 4874],
       "kind": "theorem",
       "uses": [
         "H3.Alphabet.counts",
@@ -4805,7 +4811,7 @@
     },
     "RankJump.switch": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4874, 4876],
+      "lines": [4876, 4878],
       "kind": "def",
       "uses": [
         "RankLower.Sym"
@@ -4813,7 +4819,7 @@
     },
     "RankJump.first": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4878, 4880],
+      "lines": [4880, 4882],
       "kind": "theorem",
       "uses": [
         "RankJump.switch",
@@ -4822,7 +4828,7 @@
     },
     "RankJump.twice": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4882, 4895],
+      "lines": [4884, 4897],
       "kind": "theorem",
       "uses": [
         "H3.Alphabet.counts",
@@ -4838,7 +4844,7 @@
     },
     "RankJump.iso": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4897, 4928],
+      "lines": [4899, 4930],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4863,7 +4869,7 @@
     },
     "RankJump.impossible": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4930, 4937],
+      "lines": [4932, 4939],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4889,7 +4895,7 @@
     },
     "RankJump.needOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4949, 4959],
+      "lines": [4951, 4961],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4919,7 +4925,7 @@
     },
     "RankJump.identifies": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4962, 4964],
+      "lines": [4964, 4966],
       "kind": "def",
       "uses": [
         "H3.Alphabet.Carrier",
@@ -4933,7 +4939,7 @@
     },
     "RankJump.necessary": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4975, 4983],
+      "lines": [4977, 4985],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -4967,7 +4973,7 @@
     },
     "RankJump.allCaps": {
       "path": "ToRecognizeOne.lean",
-      "lines": [4985, 5003],
+      "lines": [4987, 5005],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5005,7 +5011,7 @@
     },
     "RankLower.lower": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5014, 5021],
+      "lines": [5016, 5023],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5035,7 +5041,7 @@
     },
     "RankPair.optimal": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5027, 5040],
+      "lines": [5029, 5042],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5066,7 +5072,7 @@
     },
     "ToRecognizeOne.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5056, 5064],
+      "lines": [5058, 5066],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5089,7 +5095,7 @@
     },
     "ToRecognizeOne.recovery": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5068, 5082],
+      "lines": [5070, 5084],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5109,7 +5115,7 @@
     },
     "ToRecognizeOne.sharp": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5086, 5094],
+      "lines": [5088, 5096],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5134,7 +5140,7 @@
     },
     "ToRecognizeOne.obstruction": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5098, 5104],
+      "lines": [5100, 5106],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5156,7 +5162,7 @@
     },
     "ToRecognizeOne.finiteRecognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5108, 5116],
+      "lines": [5110, 5118],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5176,7 +5182,7 @@
     },
     "ToRecognizeOne.twoOnThree": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5119, 5125],
+      "lines": [5121, 5127],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5200,7 +5206,7 @@
     },
     "ToRecognizeOne.rankFour": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5129, 5151],
+      "lines": [5131, 5153],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5220,7 +5226,7 @@
     },
     "ToRecognizeOne.spectrum": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5157, 5164],
+      "lines": [5159, 5166],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5237,7 +5243,7 @@
     },
     "H3.Oracle.Term.coincidence": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5185, 5193],
+      "lines": [5187, 5195],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -5249,7 +5255,7 @@
     },
     "H3.Oracle.Sentence.coincidence": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5203, 5225],
+      "lines": [5205, 5227],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -5267,7 +5273,7 @@
     },
     "H3.Oracle.Sentence.oneSlot": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5227, 5229],
+      "lines": [5229, 5231],
       "kind": "theorem",
       "axioms": [
         "Quot.sound",
@@ -5282,7 +5288,7 @@
     },
     "RankJump.diagonal_iff": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5242, 5247],
+      "lines": [5244, 5249],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5304,7 +5310,7 @@
     },
     "RankJump.lowerDiagonal": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5251, 5264],
+      "lines": [5253, 5266],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5338,7 +5344,7 @@
     },
     "ToRecognizeOne.exactRank": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5274, 5285],
+      "lines": [5276, 5287],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5363,7 +5369,7 @@
     },
     "Flat.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5304, 5311],
+      "lines": [5306, 5313],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -5372,7 +5378,7 @@
     },
     "Flat.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5313, 5314],
+      "lines": [5315, 5316],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -5382,7 +5388,7 @@
     },
     "Flat.fixed": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5317, 5341],
+      "lines": [5319, 5343],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5393,7 +5399,7 @@
     },
     "Flat.rival": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5344, 5377],
+      "lines": [5346, 5379],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5404,7 +5410,7 @@
     },
     "Flat.recognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5429, 5432],
+      "lines": [5431, 5434],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5436,7 +5442,7 @@
     },
     "Economy.cost": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5467, 5471],
+      "lines": [5469, 5473],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -5445,7 +5451,7 @@
     },
     "Economy.count": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5473, 5476],
+      "lines": [5475, 5478],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5459,13 +5465,37 @@
         "H3.Oracle.Term"
       ]
     },
+    "Economy.names": {
+      "path": "ToRecognizeOne.lean",
+      "lines": [5484, 5488],
+      "kind": "def",
+      "uses": [
+        "H3.Oracle.Sentence",
+        "H3.Oracle.Term"
+      ]
+    },
+    "Economy.shape": {
+      "path": "ToRecognizeOne.lean",
+      "lines": [5490, 5492],
+      "kind": "def",
+      "uses": [
+        "Economy.cost",
+        "Economy.names",
+        "H3.Oracle.Sentence",
+        "H3.Oracle.Sentence.depth",
+        "H3.Oracle.Sentence.scope",
+        "H3.Oracle.Term"
+      ]
+    },
     "Economy.flat": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5492, 5492],
+      "lines": [5494, 5494],
       "kind": "theorem",
       "axioms": [],
       "uses": [
         "Economy.cost",
+        "Economy.names",
+        "Economy.shape",
         "Flat.test",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
@@ -5475,7 +5505,7 @@
     },
     "Economy.nested": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5506, 5509],
+      "lines": [5508, 5511],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -5484,12 +5514,14 @@
     },
     "Economy.nestedShape": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5511, 5511],
+      "lines": [5513, 5513],
       "kind": "theorem",
       "axioms": [],
       "uses": [
         "Economy.cost",
+        "Economy.names",
         "Economy.nested",
+        "Economy.shape",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.scope",
@@ -5498,7 +5530,7 @@
     },
     "Economy.nestedRecognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5536, 5544],
+      "lines": [5538, 5546],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5525,7 +5557,7 @@
     },
     "Economy.five": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5559, 5563],
+      "lines": [5561, 5565],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -5534,7 +5566,7 @@
     },
     "Economy.four": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5565, 5569],
+      "lines": [5567, 5571],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -5543,12 +5575,14 @@
     },
     "Economy.fiveShape": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5571, 5571],
+      "lines": [5573, 5573],
       "kind": "theorem",
       "axioms": [],
       "uses": [
         "Economy.cost",
         "Economy.five",
+        "Economy.names",
+        "Economy.shape",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.scope",
@@ -5557,12 +5591,14 @@
     },
     "Economy.fourShape": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5572, 5572],
+      "lines": [5574, 5574],
       "kind": "theorem",
       "axioms": [],
       "uses": [
         "Economy.cost",
         "Economy.four",
+        "Economy.names",
+        "Economy.shape",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.scope",
@@ -5571,7 +5607,7 @@
     },
     "Economy.fiveRecognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5646, 5648],
+      "lines": [5648, 5650],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5609,14 +5645,14 @@
     },
     "Economy.cubicAtoms": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5653, 5658],
+      "lines": [5655, 5660],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Economy.fourRecognizes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5701, 5703],
+      "lines": [5703, 5705],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5654,35 +5690,35 @@
     },
     "Economy.Charts.crossYes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5790, 5792],
+      "lines": [5805, 5808],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Economy.Charts.crossNo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5793, 5795],
+      "lines": [5809, 5812],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Economy.Charts.shallowYes": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5796, 5798],
+      "lines": [5813, 5816],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Economy.Charts.shallowNo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5799, 5801],
+      "lines": [5817, 5820],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Economy.Charts.simulation": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5888, 5907],
+      "lines": [5907, 5926],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5708,7 +5744,7 @@
     },
     "Economy.monotone": {
       "path": "ToRecognizeOne.lean",
-      "lines": [5919, 5961],
+      "lines": [5938, 5980],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5724,7 +5760,7 @@
     },
     "Economy.bothSigns": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6024, 6029],
+      "lines": [6043, 6048],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5762,7 +5798,7 @@
     },
     "Economy.shallowSigns": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6031, 6035],
+      "lines": [6050, 6054],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5800,7 +5836,7 @@
     },
     "Economy.uniformLower": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6038, 6043],
+      "lines": [6057, 6062],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5819,7 +5855,7 @@
     },
     "Economy.fourthTrade": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6045, 6050],
+      "lines": [6064, 6069],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5838,7 +5874,7 @@
     },
     "Economy.allTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6052, 6055],
+      "lines": [6071, 6074],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5867,7 +5903,7 @@
     },
     "Economy.allFour": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6057, 6059],
+      "lines": [6076, 6078],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5895,7 +5931,7 @@
     },
     "Economy.atFour": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6061, 6062],
+      "lines": [6080, 6081],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5923,7 +5959,7 @@
     },
     "Economy.allFive": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6064, 6066],
+      "lines": [6083, 6085],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5951,7 +5987,7 @@
     },
     "Economy.basic": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6194, 6212],
+      "lines": [6213, 6231],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -5988,7 +6024,7 @@
     },
     "Economy.fixedCap": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6226, 6249],
+      "lines": [6245, 6268],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6009,8 +6045,10 @@
         "Economy.four",
         "Economy.fourShape",
         "Economy.fourthTrade",
+        "Economy.names",
         "Economy.nested",
         "Economy.nestedShape",
+        "Economy.shape",
         "Flat.test",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
@@ -6022,7 +6060,7 @@
     },
     "Economy.uniformCaps": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6252, 6267],
+      "lines": [6271, 6286],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6038,8 +6076,10 @@
         "Economy.fiveShape",
         "Economy.fixedCap",
         "Economy.flat",
+        "Economy.names",
         "Economy.nested",
         "Economy.nestedShape",
+        "Economy.shape",
         "Economy.uniformLower",
         "Flat.test",
         "H3.Oracle.Sentence",
@@ -6051,7 +6091,7 @@
     },
     "Economy.best": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6285, 6287],
+      "lines": [6304, 6306],
       "kind": "def",
       "uses": [
         "Economy.cost",
@@ -6063,7 +6103,7 @@
     },
     "Economy.minimalTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6289, 6295],
+      "lines": [6308, 6314],
       "kind": "theorem",
       "uses": [
         "Economy.allTwo",
@@ -6081,7 +6121,7 @@
     },
     "Economy.minimalOne": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6297, 6307],
+      "lines": [6316, 6326],
       "kind": "theorem",
       "uses": [
         "Economy.allFive",
@@ -6101,7 +6141,7 @@
     },
     "Economy.jointly": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6309, 6314],
+      "lines": [6328, 6333],
       "kind": "theorem",
       "uses": [
         "Economy.allFour",
@@ -6118,7 +6158,7 @@
     },
     "Economy.printed": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6316, 6332],
+      "lines": [6335, 6351],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6133,7 +6173,7 @@
     },
     "ToRecognizeOne.quantifiers": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6342, 6348],
+      "lines": [6361, 6367],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6152,9 +6192,32 @@
         "H3.Oracle.Sentence"
       ]
     },
+    "ToRecognizeOne.joint23": {
+      "path": "ToRecognizeOne.lean",
+      "lines": [6373, 6383],
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses": [
+        "Economy.best",
+        "Economy.cost",
+        "Economy.five",
+        "Economy.four",
+        "Economy.nested",
+        "Flat.test",
+        "H3.Oracle.Sentence",
+        "H3.Oracle.Sentence.depth",
+        "H3.Oracle.Sentence.scope",
+        "RankJump.identifies",
+        "ToRecognizeOne.quantifiers"
+      ]
+    },
     "Short.marked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6377, 6392],
+      "lines": [6411, 6426],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6181,7 +6244,7 @@
     },
     "Short.unmarked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6395, 6440],
+      "lines": [6429, 6474],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6210,7 +6273,7 @@
     },
     "Short.reflect": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6464, 6470],
+      "lines": [6498, 6504],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6230,7 +6293,7 @@
     },
     "Short.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6543, 6543],
+      "lines": [6577, 6577],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -6239,7 +6302,7 @@
     },
     "Short.three": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6545, 6546],
+      "lines": [6579, 6580],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -6250,7 +6313,7 @@
     },
     "Short.recognize": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6548, 6553],
+      "lines": [6582, 6587],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6295,7 +6358,7 @@
     },
     "Short.recognition": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6555, 6570],
+      "lines": [6589, 6604],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6324,13 +6387,13 @@
     },
     "Seven.I": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6589, 6589],
+      "lines": [6623, 6623],
       "kind": "inductive",
       "uses": []
     },
     "Seven.s": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6592, 6641],
+      "lines": [6626, 6675],
       "kind": "def",
       "uses": [
         "Seven.I"
@@ -6338,7 +6401,7 @@
     },
     "Seven.monoid": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6643, 6648],
+      "lines": [6677, 6682],
       "kind": "theorem",
       "axioms": [],
       "uses": [
@@ -6348,7 +6411,7 @@
     },
     "Seven.build": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6757, 6764],
+      "lines": [6791, 6798],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6366,7 +6429,7 @@
     },
     "Seven.product": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6782, 6784],
+      "lines": [6816, 6818],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6384,7 +6447,7 @@
     },
     "Seven.assoc": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6794, 6803],
+      "lines": [6828, 6837],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6406,7 +6469,7 @@
     },
     "Seven.good": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6909, 6925],
+      "lines": [6943, 6959],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6431,7 +6494,7 @@
     },
     "Seven.common": {
       "path": "ToRecognizeOne.lean",
-      "lines": [6927, 6930],
+      "lines": [6961, 6964],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6448,23 +6511,43 @@
         "Seven.s"
       ]
     },
+    "Seven.Match.trial": {
+      "path": "ToRecognizeOne.lean",
+      "lines": [6998, 7001],
+      "kind": "def",
+      "uses": []
+    },
+    "Seven.Match.covers": {
+      "path": "ToRecognizeOne.lean",
+      "lines": [7003, 7005],
+      "kind": "def",
+      "uses": [
+        "Seven.Match.trial"
+      ]
+    },
     "Seven.Match.atTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7243, 7245],
+      "lines": [7339, 7346],
       "kind": "theorem",
       "axioms": [],
-      "uses": []
+      "uses": [
+        "Seven.Match.covers",
+        "Seven.Match.trial"
+      ]
     },
     "Seven.Match.atThree": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7247, 7249],
+      "lines": [7376, 7383],
       "kind": "theorem",
       "axioms": [],
-      "uses": []
+      "uses": [
+        "Seven.Match.covers",
+        "Seven.Match.trial"
+      ]
     },
     "Seven.Match.valid": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7272, 7302],
+      "lines": [7406, 7436],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6484,7 +6567,7 @@
     },
     "Seven.Match.barrier": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7325, 7341],
+      "lines": [7459, 7475],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6506,6 +6589,8 @@
         "Seven.I",
         "Seven.Match.atThree",
         "Seven.Match.atTwo",
+        "Seven.Match.covers",
+        "Seven.Match.trial",
         "Seven.Match.valid",
         "Seven.build",
         "Seven.common",
@@ -6514,7 +6599,7 @@
     },
     "Seven.Match.lower": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7343, 7348],
+      "lines": [7477, 7482],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6536,7 +6621,7 @@
     },
     "Seven.maskOp": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7375, 7378],
+      "lines": [7509, 7512],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6547,14 +6632,14 @@
     },
     "Seven.bits": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7383, 7385],
+      "lines": [7517, 7519],
       "kind": "theorem",
       "axioms": [],
       "uses": []
     },
     "Seven.locate": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7402, 7431],
+      "lines": [7536, 7565],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6580,7 +6665,7 @@
     },
     "Seven.test": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7454, 7466],
+      "lines": [7588, 7600],
       "kind": "def",
       "uses": [
         "H3.Oracle.Sentence",
@@ -6589,11 +6674,13 @@
     },
     "Seven.shape": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7468, 7468],
+      "lines": [7602, 7602],
       "kind": "theorem",
       "axioms": [],
       "uses": [
         "Economy.cost",
+        "Economy.names",
+        "Economy.shape",
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.scope",
@@ -6603,7 +6690,7 @@
     },
     "Seven.parse": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7470, 7479],
+      "lines": [7604, 7613],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6617,7 +6704,7 @@
     },
     "Seven.only": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7505, 7523],
+      "lines": [7639, 7657],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6640,7 +6727,7 @@
     },
     "Seven.marked": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7525, 7554],
+      "lines": [7659, 7688],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6665,7 +6752,7 @@
     },
     "Seven.recognize": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7556, 7567],
+      "lines": [7690, 7701],
       "kind": "theorem",
       "uses": [
         "H3.Alphabet.letter",
@@ -6683,7 +6770,7 @@
     },
     "Seven.exactTwo": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7569, 7579],
+      "lines": [7703, 7713],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6693,6 +6780,7 @@
       "uses": [
         "Economy.cost",
         "Economy.count",
+        "Economy.shape",
         "H3.Alphabet.Carrier",
         "H3.Alphabet.counts",
         "H3.Alphabet.letter",
@@ -6701,7 +6789,6 @@
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.read",
-        "H3.Oracle.Sentence.scope",
         "H3.Oracle.Term",
         "Seven.I",
         "Seven.Match.lower",
@@ -6713,7 +6800,7 @@
     },
     "ToRecognizeOne.three": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7599, 7606],
+      "lines": [7733, 7740],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6733,7 +6820,7 @@
     },
     "ToRecognizeOne.seven": {
       "path": "ToRecognizeOne.lean",
-      "lines": [7620, 7646],
+      "lines": [7754, 7780],
       "kind": "theorem",
       "axioms": [
         "Classical.choice",
@@ -6742,6 +6829,7 @@
       ],
       "uses": [
         "Economy.cost",
+        "Economy.shape",
         "H3.Alphabet.Carrier",
         "H3.Alphabet.counts",
         "H3.Alphabet.enc",
@@ -6754,8 +6842,6 @@
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.read",
-        "H3.Oracle.Sentence.scope",
-        "H3.Oracle.Term",
         "H3.Oracle.numbers",
         "Seven.I",
         "Seven.exactTwo",
@@ -8075,6 +8161,108 @@
         "UnitAudit.two"
       ]
     },
+    "Printed.joint23": {
+      "path": "audit/Printed.lean",
+      "lines": [169, 182],
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses": [
+        "AuditLogic.Expr",
+        "AuditLogic.Form",
+        "AuditLogic.Form.eval",
+        "AuditLogic.Form.rank",
+        "AuditLogic.size_one",
+        "Economy.allFive",
+        "Economy.allTwo",
+        "Economy.atFour",
+        "Economy.cost",
+        "Economy.count",
+        "Economy.five",
+        "Economy.four",
+        "Economy.nested",
+        "Exact.depth",
+        "Exact.translate",
+        "Flat.test",
+        "H3.Alphabet.Carrier",
+        "H3.Alphabet.counts",
+        "H3.Alphabet.multiply",
+        "H3.Oracle.Sentence",
+        "H3.Oracle.Sentence.depth",
+        "H3.Oracle.Sentence.read",
+        "H3.Oracle.Sentence.scope",
+        "H3.Oracle.Term",
+        "Printed.best",
+        "Printed.equivalent",
+        "Printed.wins",
+        "QuantifierAudit.count",
+        "QuantifierAudit.pairMeaning",
+        "QuantifierAudit.preserves",
+        "QuantifierAudit.spellings",
+        "QuantifierAudit.test",
+        "QuantifierAudit.transport",
+        "RankJump.identifies",
+        "RankLower.Sym",
+        "RankLower.s",
+        "ToRecognizeOne.spectrum"
+      ]
+    },
+    "Printed.renameBest": {
+      "path": "audit/Printed.lean",
+      "lines": [250, 253],
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses": [
+        "AuditDomain.bounded",
+        "AuditDomain.carrier_iff",
+        "AuditLogic.Form",
+        "AuditLogic.Form.eval",
+        "AuditLogic.Form.rank",
+        "H3.Alphabet.Carrier",
+        "H3.Alphabet.counts",
+        "H3.Alphabet.isom",
+        "H3.Alphabet.isom.inj",
+        "PaperAudit.M",
+        "PaperAudit.convolution",
+        "PaperAudit.enumerates",
+        "PaperAudit.exists_product",
+        "PaperAudit.has_support",
+        "Printed.best",
+        "Printed.invariant",
+        "Printed.wins",
+        "Printed.works",
+        "QuantifierAudit.count"
+      ]
+    },
+    "Printed.adjoined": {
+      "path": "audit/Printed.lean",
+      "lines": [257, 262],
+      "kind": "theorem",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses": [
+        "H3.Alphabet.isom",
+        "Printed.best",
+        "Printed.renameBest",
+        "Printed.sevenLetters",
+        "RankLower.Sym",
+        "Seven.I",
+        "Seven.s",
+        "TableAudit.table",
+        "TableAudit.times",
+        "UnitAudit.two"
+      ]
+    },
     "QuantifierAudit.count": {
       "path": "audit/QuantifierAudit.lean",
       "lines": [13, 17],
@@ -8969,6 +9157,7 @@
         "AuditLogic.Form.rank",
         "AuditLogic.size_one",
         "Economy.cost",
+        "Economy.shape",
         "Exact.depth",
         "Exact.meaning",
         "Exact.translate",
@@ -8980,7 +9169,6 @@
         "H3.Oracle.Sentence",
         "H3.Oracle.Sentence.depth",
         "H3.Oracle.Sentence.read",
-        "H3.Oracle.Sentence.scope",
         "H3.Oracle.Term",
         "QuantifierAudit.count",
         "QuantifierAudit.preserves",
