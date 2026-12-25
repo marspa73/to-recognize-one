@@ -8,6 +8,8 @@ The concluding statements are in the namespace ToRecognizeOne.
 
 /-! Finite occurrence lists. A normal form needs no order on the alphabet. -/
 set_option autoImplicit false
+-- Check each certificate before starting the next.
+set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4096
 namespace H3.Alphabet
@@ -5787,18 +5789,35 @@ def flatNo : Reply :=
    5,4,5,5,5,5,4,5,5,5,5,4,5,5,5,5,4,5,5,5,5,4,5,5,5,
    6,1,5,5,6,5,4,5,5,5,5,4,5,5,5,5,4,5,5,5,5,4,5,5,5]⟩
 
+-- Each row of a chart is checked separately.
+private theorem fiveSlices (P : Fin 5 → Prop)
+    (a : P ⟨0,by decide⟩) (b : P ⟨1,by decide⟩) (c : P ⟨2,by decide⟩)
+    (d : P ⟨3,by decide⟩) (e : P ⟨4,by decide⟩) : ∀ i, P i := by
+  intro i
+  rcases i with ⟨_|_|_|_|_|m, hi⟩
+  · exact a
+  · exact b
+  · exact c
+  · exact d
+  · exact e
+  · exact False.elim (Nat.not_lt_of_ge (Nat.le_add_left 5 m) hi)
+
 theorem crossYes : Covers false 5 (v 0 1,v 5 1) yes := by
   unfold Covers
-  decide +kernel
+  apply fiveSlices
+  all_goals decide +kernel
 theorem crossNo : Covers false 5 (v 0 4,v 1 0) no := by
   unfold Covers
-  decide +kernel
+  apply fiveSlices
+  all_goals decide +kernel
 theorem shallowYes : Covers true 4 (v 1 0,v 4 1) flatYes := by
   unfold Covers
-  decide +kernel
+  apply fiveSlices
+  all_goals decide +kernel
 theorem shallowNo : Covers true 4 (v 0 4,v 1 0) flatNo := by
   unfold Covers
-  decide +kernel
+  apply fiveSlices
+  all_goals decide +kernel
 
 #print axioms crossYes
 #print axioms crossNo
@@ -6349,6 +6368,21 @@ theorem quantifiers :
 
 #print axioms Economy.printed
 #print axioms quantifiers
+
+/-- One and the same two-quantifier formula is optimal for the two caps together. -/
+theorem joint23 :
+    Economy.best (fun k => k = 2 ∨ k = 3) 2 2 Economy.nested := by
+  have h₂ := ToRecognizeOne.quantifiers.1 2 (Or.inl rfl)
+  have h₃ := ToRecognizeOne.quantifiers.1 3 (Or.inr rfl)
+  refine ⟨⟨h₂.1.1, h₂.1.2.1, ?_⟩, h₂.2.1, h₂.2.2.1, ?_⟩
+  · intro k hk
+    rcases hk with rfl | rfl
+    · exact h₂.1.2.2 2 rfl
+    · exact h₃.1.2.2 3 rfl
+  · intro p hp
+    exact h₂.2.2.2 p ⟨hp.1, hp.2.1, fun l hl => hp.2.2 l (Or.inl hl)⟩
+
+#print axioms joint23
 end ToRecognizeOne
 
 /-! A rank-two test separating idempotent letters from full multiples of
@@ -7240,13 +7274,113 @@ def plan3 (t : V) : Pair :=
       else v2
     else v23
 
+/- A nonzero upper part with hot ≥ k satisfies the common rule.
+   For the remaining five-coordinate prefixes we check z and b in
+   separate rectangles. Each reduction is small and kernel-checked. -/
+private def rectangle (k : Nat) (p : Plan) (v : V) : Prop :=
+  ∀ i j : Fin (k+1), trial k p {v with z := i.val, b := j.val} = true
+
+private def listed (v : V) (L : List V) : Bool :=
+  L.any fun w => decide (v = w)
+
+private def enough (k : Nat) (L : List V) : Prop :=
+  ∀ l h r q d : Fin (k+1),
+    (0 < h.val + r.val + q.val + d.val ∧
+      k ≤ l.val + h.val + r.val + q.val + d.val) ∨
+    listed ⟨0,0,l.val,h.val,r.val,q.val,d.val⟩ L = true
+
+private theorem tall (k : Nat) (same : (k == k) = true) (p : Plan) (v : V)
+    (h : high v) (u : k ≤ hot v) :
+    trial k p v = true := by
+  have b : k ≤ mass v := Nat.le_trans u (Nat.le_add_left _ _)
+  have a : regular k v = true := by
+    unfold high at h
+    unfold regular
+    rw [decide_eq_true h, Nat.min_eq_left b, Nat.min_eq_left u, same]
+    rfl
+  rw [trial, a, Bool.or_true]
+  rfl
+
+private def allRows (k : Nat) (p : Plan) (L : List V) : Prop :=
+  ∀ v, listed v L = true → rectangle k p v
+
+private theorem assemble (k : Nat) (same : (k == k) = true) (p : Plan) (L : List V)
+    (ready : enough k L) (rows : allRows k p L) : covers k p := by
+  intro i j l h r q d
+  rcases ready l h r q d with ⟨hi,cap⟩ | a
+  · exact tall _ same _ _ hi cap
+  · exact rows _ a i j
+
+private theorem consRow {k : Nat} {p : Plan} {v : V} {L : List V}
+    (h : rectangle k p v) (t : allRows k p L) : allRows k p (v :: L) := by
+  intro w hw
+  change (decide (w = v) || listed w L) = true at hw
+  cases e : decide (w = v) with
+  | false => rw [e] at hw; exact t w hw
+  | true => rw [of_decide_eq_true e]; exact h
+
+private theorem noRow {k : Nat} {p : Plan} : allRows k p [] := by
+  intro w hw
+  exact Bool.noConfusion (show false = true from hw)
+
+private def rowsTwo : List V :=
+  [⟨0,0,0,0,0,0,0⟩,
+   ⟨0,0,0,0,0,0,1⟩,
+   ⟨0,0,0,0,0,1,0⟩,
+   ⟨0,0,0,0,1,0,0⟩,
+   ⟨0,0,0,1,0,0,0⟩,
+   ⟨0,0,1,0,0,0,0⟩,
+   ⟨0,0,2,0,0,0,0⟩]
+
+private theorem enoughTwo : enough 2 rowsTwo := by
+  unfold enough
+  decide +kernel
+
 theorem atTwo : covers 2 plan2 := by
-  unfold covers
+  apply assemble 2 rfl plan2 rowsTwo enoughTwo
+  unfold rowsTwo
+  repeat
+    refine consRow ?_ ?_
+    · unfold rectangle
+      decide +kernel
+  exact noRow
+
+private def rowsThree : List V :=
+  [⟨0,0,0,0,0,0,0⟩,
+   ⟨0,0,0,0,0,0,1⟩,
+   ⟨0,0,0,0,0,0,2⟩,
+   ⟨0,0,0,0,0,1,0⟩,
+   ⟨0,0,0,0,0,1,1⟩,
+   ⟨0,0,0,0,0,2,0⟩,
+   ⟨0,0,0,0,1,0,0⟩,
+   ⟨0,0,0,0,1,0,1⟩,
+   ⟨0,0,0,0,1,1,0⟩,
+   ⟨0,0,0,0,2,0,0⟩,
+   ⟨0,0,0,1,0,0,0⟩,
+   ⟨0,0,0,1,0,0,1⟩,
+   ⟨0,0,0,1,0,1,0⟩,
+   ⟨0,0,0,1,1,0,0⟩,
+   ⟨0,0,0,2,0,0,0⟩,
+   ⟨0,0,1,0,0,0,0⟩,
+   ⟨0,0,1,0,0,0,1⟩,
+   ⟨0,0,1,0,0,1,0⟩,
+   ⟨0,0,1,0,1,0,0⟩,
+   ⟨0,0,1,1,0,0,0⟩,
+   ⟨0,0,2,0,0,0,0⟩,
+   ⟨0,0,3,0,0,0,0⟩]
+
+private theorem enoughThree : enough 3 rowsThree := by
+  unfold enough
   decide +kernel
 
 theorem atThree : covers 3 plan3 := by
-  unfold covers
-  decide +kernel
+  apply assemble 3 rfl plan3 rowsThree enoughThree
+  unfold rowsThree
+  repeat
+    refine consRow ?_ ?_
+    · unfold rectangle
+      decide +kernel
+  exact noRow
 
 #print axioms atTwo
 #print axioms atThree

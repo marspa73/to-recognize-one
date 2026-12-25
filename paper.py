@@ -13,7 +13,7 @@ from pypdf.generic import (ArrayObject, DecodedStreamObject, DictionaryObject,
 HERE = Path(__file__).resolve().parent
 SOURCE = HERE / "ToRecognizeOne.lean"
 PAPER = HERE / "To-Recognize-One.pdf"
-STAMP = "a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36"
+STAMP = "1c4a1263299a5d45b7cef0299a8b5de100415397ba716dd8dac45a1b6709dda6"
 URLS = {"https://doi.org/10.5281/zenodo.25613490",
         "https://doi.org/10.4213/im9579e",
         "https://arxiv.org/pdf/2612.29842v1#page=7"}
