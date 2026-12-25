@@ -1,0 +1,97 @@
+One page. Proof annotation = named attachment = standalone Lean file.
+Attachment: 280763 bytes a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+ToRecognizeOne.lean 321 reports, 321 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36
+Domain.lean 4 reports, 4 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ae221bf716713331e03ccbdc7f4bd404970052763c89c8d151bafd2a4be0afaa
+Logic.lean 4 reports, 4 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ca19ab33c3956a7eefd245509985e29ce3237670151f634e96876b7d90d6473e
+Paper.lean 9 reports, 9 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ae3494af55df7ea6ae870be24ea9387214371b7117273a0ae177558b9b9a8e0f
+Units.lean 2 reports, 2 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ae35e14db96b1c31e1d52bb0aa2f006c1fa377b2ec28821c4d3ec9c64d2d1454
+Groups.lean 3 reports, 3 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 d41317fc20fd8cbae6983e76feb176abe333767e7d2cf8762812b0d4d6bd493d
+RankOne.lean 7 reports, 7 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 3c2c949e89ea2c1aa0f7b735d48a6bca7e76113a5afc710114d83dc830879efa
+FiniteAudit.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ba8ce6d6eeeb2f549707d05107813f1a4fb5c5510e2d69891b4372f99a45c741
+SharpCases.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 4a4f9cafe395838949a82371b6d36de0fc934f87141a011079f4d4e1aa4303c2
+Infinite.lean 16 reports, 16 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 0d5ff4336d3938e5cb14d8db8ee8ae0d60279add87acf3e59acfecde7bbe0d1e
+Symmetry.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 2eba45c0e6554fc4250b5cf03e51fbc5fdd22dd4989ae785f1928efb7bb1e802
+Joint.lean 4 reports, 4 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 399b4bf910dca5d25863bb9dd1e373f7ec4948d63e5269367639a7275adb4b81
+Exact.lean 7 reports, 7 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 ee07a08916628cbf6b0faffcea10635925506a7f7d83ca87af114f7d301b7204
+Small.lean 9 reports, 9 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 c5496b3b8655195d66445be87183e670cd3dc98563e5cd497e65aa6f0a23dc88
+QuantifierAudit.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 46535674bea88909400fa714bf2f9cd7ec8d3baef4640e58e4442ad54c69dddc
+UnitAudit.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 e24a6d81351d0f3faf4c8e209a3a50c9d76c0f49f4723d51ab15df1379491adb
+TableAudit.lean 1 reports, 1 names, ['Quot.sound', 'propext']
+  SHA256 36acbe0b94a1ae8ddbcb231d319663abb66d1565c941c124b293fe98bfa13688
+Printed.lean 7 reports, 7 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 d5422c4411004e2690b0ab9a7a0d5cd18acac54cefb2f6a615926e25f694a273
+ToRecognizeOne: replayed 1546 safe constants (1210 theorem declarations including auxiliaries), excluded 1885 unsafe/partial.
+Domain: replayed 7 safe constants (6 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
+Logic: replayed 121 safe constants (71 theorem declarations including auxiliaries), excluded 123 unsafe/partial.
+Paper: replayed 28 safe constants (22 theorem declarations including auxiliaries), excluded 14 unsafe/partial.
+Units: replayed 21 safe constants (13 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
+Groups: replayed 6 safe constants (5 theorem declarations including auxiliaries), excluded 9 unsafe/partial.
+RankOne: replayed 49 safe constants (35 theorem declarations including auxiliaries), excluded 23 unsafe/partial.
+FiniteAudit: replayed 27 safe constants (21 theorem declarations including auxiliaries), excluded 123 unsafe/partial.
+SharpCases: replayed 7 safe constants (7 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
+Infinite: replayed 107 safe constants (93 theorem declarations including auxiliaries), excluded 25 unsafe/partial.
+Symmetry: replayed 38 safe constants (28 theorem declarations including auxiliaries), excluded 18 unsafe/partial.
+Joint: replayed 23 safe constants (18 theorem declarations including auxiliaries), excluded 101 unsafe/partial.
+Exact: replayed 63 safe constants (51 theorem declarations including auxiliaries), excluded 58 unsafe/partial.
+Small: replayed 77 safe constants (59 theorem declarations including auxiliaries), excluded 91 unsafe/partial.
+QuantifierAudit: replayed 67 safe constants (51 theorem declarations including auxiliaries), excluded 86 unsafe/partial.
+UnitAudit: replayed 25 safe constants (20 theorem declarations including auxiliaries), excluded 91 unsafe/partial.
+TableAudit: replayed 11 safe constants (4 theorem declarations including auxiliaries), excluded 16 unsafe/partial.
+Printed: replayed 24 safe constants (17 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
+Kernel replay passed.
+Mutated claim lines: [3004, 5057, 5061, 5073, 5103, 5109, 5120, 5130, 5162]
+Negative control rejected at: 3004, 5062, 5064, 5082, 5104, 5116, 5124, 5142, 5164, 5285
+Stronger minimum alone rejected on line 5281
+Two altered unit/monoid bounds rejected at: 35, 55, 99
+Two altered simultaneous minima rejected at: 140, 165, 166
+All Lean checks passed.
+n=1, k=2: rank one on 1 tables and 2 pointed models.
+n=1, k=3: rank one on 1 tables and 3 pointed models.
+n=2, k=2: rank one on 16 tables and 128 pointed models.
+n=2, k=3: rank one on 16 tables and 240 pointed models.
+k=1: swap verified on all 49 pairs.
+k=2: one-move obstructions from [0] [], from k[0]+[c] [].
+k=2: 36 closed matchings. All 26 moves covered in both directions.
+k=2: 26 elements. Correct on all inputs at rank two.
+k=3: one-move obstructions from [0] [], from k[0]+[c] [].
+k=3: 99 closed matchings. All 63 moves covered in both directions.
+k=3: 63 elements. Correct on all inputs at rank two.
+k=4: one-move obstructions from [0] [(0, 1, 1), (1, 0, 1)], from k[0]+[c] [(0, 1, 1), (1, 0, 1)].
+k=4: 124 elements. Correct on all inputs at rank one and two.
+k=5: 215 elements. Correct on all inputs at rank one and two.
+k=6: 342 elements. Correct on all inputs at rank one and two.
+k=7: 511 elements. Correct on all inputs at rank one and two.
+Semigroup 1: singleton-moving involution verified.
+Semigroup 2: 26 inputs, all four tests and their boundaries verified.
+Semigroup 3: 63 inputs, all four tests and their boundaries verified.
+Semigroup 4: 124 inputs, all four tests and their boundaries verified.
+Semigroup 5: 215 inputs, all four tests and their boundaries verified.
+Semigroup 6: 342 inputs, all four tests and their boundaries verified.
+Semigroup 7: 511 inputs, all four tests and their boundaries verified.
+One-way simulations without loading the Lean tables:
+  (0, 0, 1) -> (5, 0, 1), all terms, 7 source types, 15 target types
+  (0, 0, 4) -> (1, 0, 0), all terms, 8 source types, 15 target types
+  (1, 0, 0) -> (4, 0, 1), height <= 1, 8 source types, 9 target types
+  (0, 0, 4) -> (1, 0, 0), height <= 1, 7 source types, 8 target types
+One-sided units: 746 tables with cap (714 nonassociative), 19162 pointed tests, both orientations.
+Seven: cap 2, 2186 inputs, 11 diagrams on each side, 58 moves outside the common rule per side.
+Seven: cap 3, 16383 inputs, 16 diagrams on each side, 333 moves outside the common rule per side.
+All unit and monoid checks passed.
+All checks passed.
