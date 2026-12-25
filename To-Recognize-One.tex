@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\XeTeXversion\else
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+\fi
+\usepackage{lmodern,amsmath,amssymb}
+\usepackage[unicode,hidelinks,pdfauthor={Marek Španěl},
+  pdftitle={To recognize one, we must count to two.}]{hyperref}
+\newcommand{\recorddoi}{10.5281/zenodo.25613490}
+\title{To recognize one, we must count to two.}
+\author{Marek Španěl}
+\date{24 December 2026\\[.55em]\small
+  \href{https://doi.org/\recorddoi}{DOI\enspace\recorddoi}}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\noindent
+For a nonempty magma \(S\) and an integer \(k\ge1\), let \(M_k(S)\) consist of
+the nonempty finite multisets on \(S\) with multiplicities at most \(k\). Set
+\[
+  (XY)(s)=\min\left\{k,\ \sum_{uv=s}X(u)\,Y(v)\right\}.
+\]
+
+\noindent
+\textbf{Theorem.} \emph{A single parameter-free first-order formula of quantifier rank five
+in \(\{\cdot,=\}\) defines the multisets of size one in every \(M_k(S)\) with \(k\ge2\).
+Rank four suffices if \(S\) admits left or right cancellation or has a row or
+column of finite range. Rank three suffices if \(S\) has a left or right identity.}
+
+\smallskip
+\noindent
+\emph{Every isomorphism \(M_k(S)\cong M_\ell(T)\) forces \(k=\ell\)
+and, if \(k\ge2\), restricts to an isomorphism \(S\cong T\).}
+
+\smallskip
+\noindent
+\emph{On the semigroup \(\{0,b,c\}\) with \(cc=c\) and all other products zero,
+let \(r\) and \(n\) be the least rank and the least number of quantifiers.
+Then \((r,n)=(2,2)\) for \(k=2,3\) and \((1,1)\) for each \(k\ge4\).
+For \(k=4,5\) together, \((r,n)=(1,2)\). Both minima are attained uniformly
+for all \(k\ge4\) by}
+\[
+  \bigl(\exists y\;(xy=y\ne y^2)\bigr)\ \land\
+  \forall y\;\bigl(xy=x^2\ \Rightarrow\ y=x\ \lor\ y^2=y\ \lor\ y^2=x\bigr).
+\]
+
+\noindent
+\emph{Adjoin \(1,u,u^2,u^3\) with \(u^4=u^3\), each acting as the identity on
+\(\{0,b,c\}\). On this commutative monoid \((r,n)=(2,2)\) for \(k=2,3\).}
+
+\medskip
+\noindent
+\textit{Proof.}\quad\underline{\texttt{ToRecognizeOne.lean}}\hfill\(\square\)
+
+\medskip
+\noindent
+Why two? In \(M_1(\{0,b,c\})\), \(\{b\}\) and \(\{0,b\}\) have identical
+rows and columns. Neither is a product, so swapping them is an automorphism.
+
+\bigskip
+\noindent
+\small\spaceskip=.26em plus .08em minus .075em
+For groups, the singletons are the units of \(M_1\)
+\href{https://doi.org/10.4213/im9579e}{[Dudakov 2025, Lemma 16]}.\\
+\(M_1\) need not determine a finite semigroup
+\href{https://arxiv.org/pdf/2612.29842v1\#page=7}{[Li--Tringali--Wang, arXiv:2612.29842, \S4]}.
+\end{document}
