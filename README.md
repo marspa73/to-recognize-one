@@ -30,7 +30,7 @@ At cap one, an automorphism interchanges {b} and {0, b}. On the seven-element co
 
 ## From the page to the proof
 
-The first column of links leads into the proof attached to the PDF. The second leads to the separate checks. Both point to the exact sources used for this draft.
+The first column of links leads into the proof attached to the PDF. The second leads to the separate checks. Both point to the exact sources of this preprint.
 
 | Claim | Proof | Check |
 | --- | --- | --- |
@@ -46,15 +46,15 @@ The [index](index.json) maps the LaTeX lines to fully qualified Lean names. Each
 
 ## Check the proof
 
-The [single Lean file](ToRecognizeOne.lean) is also embedded in the PDF. The [permanent link to this proof](https://github.com/marspa73/to-recognize-one/blob/94a673b54509bb34b3218e1247cb68bf69663243/ToRecognizeOne.lean) points to the exact source checked here. It imports only Lean's standard `Init` module. With Lean 4.19.0, run
+The proof is embedded in the PDF. If your viewer does not show attachments, download the identical [Lean file](ToRecognizeOne.lean). The [permanent link to this proof](https://github.com/marspa73/to-recognize-one/blob/94a673b54509bb34b3218e1247cb68bf69663243/ToRecognizeOne.lean) points to the exact source checked here. It imports only Lean's standard `Init` module. With Lean 4.19.0, run
 
 ```sh
 lean -j1 -t0 -DwarningAsError=true ToRecognizeOne.lean
 ```
 
-The Lean kernel checks the finite certificates in small batches and verifies that they cover every case. On Linux x86_64 this command took 2 min 26 s and peaked at 1.44 GiB of resident memory. The full audit took 6 min 5 s and peaked at 1.69 GiB. See the [measurements and commands](audit/README.md).
+The Lean kernel checks the finite certificates in small batches and verifies that they cover every case. On Linux x86_64 this command took 2 min 26 s and peaked at 1.44 GiB of resident memory. The full audit took 6 min 5 s and peaked at 1.69 GiB. See the [Linux timing reports and audit output](linux.log) and the [commands](audit/README.md).
 
-For a second check of the statements and the PDF attachment, follow the [verification guide](audit/README.md). A [recorded run](audit/replay.log) and [SHA-256 checksums](SHA256SUMS) are included.
+For a second check of the statements and the PDF attachment, follow the [verification guide](audit/README.md). The [Windows audit output](audit/replay.log) matches the Linux output apart from the platform name. [SHA-256 checksums](SHA256SUMS) cover all other files.
 
 ## A note on AI
 
