@@ -1,8 +1,8 @@
 One page. Proof annotation = named attachment = standalone Lean file.
-Attachment: 280763 bytes a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36
+Attachment: 285071 bytes 1c4a1263299a5d45b7cef0299a8b5de100415397ba716dd8dac45a1b6709dda6
 Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
-ToRecognizeOne.lean 321 reports, 321 names, ['Classical.choice', 'Quot.sound', 'propext']
-  SHA256 a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36
+ToRecognizeOne.lean 322 reports, 322 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 1c4a1263299a5d45b7cef0299a8b5de100415397ba716dd8dac45a1b6709dda6
 Domain.lean 4 reports, 4 names, ['Classical.choice', 'Quot.sound', 'propext']
   SHA256 ae221bf716713331e03ccbdc7f4bd404970052763c89c8d151bafd2a4be0afaa
 Logic.lean 4 reports, 4 names, ['Classical.choice', 'Quot.sound', 'propext']
@@ -35,9 +35,9 @@ UnitAudit.lean 6 reports, 6 names, ['Classical.choice', 'Quot.sound', 'propext']
   SHA256 e24a6d81351d0f3faf4c8e209a3a50c9d76c0f49f4723d51ab15df1379491adb
 TableAudit.lean 1 reports, 1 names, ['Quot.sound', 'propext']
   SHA256 36acbe0b94a1ae8ddbcb231d319663abb66d1565c941c124b293fe98bfa13688
-Printed.lean 7 reports, 7 names, ['Classical.choice', 'Quot.sound', 'propext']
-  SHA256 d5422c4411004e2690b0ab9a7a0d5cd18acac54cefb2f6a615926e25f694a273
-ToRecognizeOne: replayed 1546 safe constants (1210 theorem declarations including auxiliaries), excluded 1885 unsafe/partial.
+Printed.lean 10 reports, 10 names, ['Classical.choice', 'Quot.sound', 'propext']
+  SHA256 a2b8c5609b443fe00ae842e9c497b59cf8d0c18b0ebf9f3cc8b6aa9ab68998b1
+ToRecognizeOne: replayed 1557 safe constants (1215 theorem declarations including auxiliaries), excluded 1935 unsafe/partial.
 Domain: replayed 7 safe constants (6 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
 Logic: replayed 121 safe constants (71 theorem declarations including auxiliaries), excluded 123 unsafe/partial.
 Paper: replayed 28 safe constants (22 theorem declarations including auxiliaries), excluded 14 unsafe/partial.
@@ -54,13 +54,14 @@ Small: replayed 77 safe constants (59 theorem declarations including auxiliaries
 QuantifierAudit: replayed 67 safe constants (51 theorem declarations including auxiliaries), excluded 86 unsafe/partial.
 UnitAudit: replayed 25 safe constants (20 theorem declarations including auxiliaries), excluded 91 unsafe/partial.
 TableAudit: replayed 11 safe constants (4 theorem declarations including auxiliaries), excluded 16 unsafe/partial.
-Printed: replayed 24 safe constants (17 theorem declarations including auxiliaries), excluded 0 unsafe/partial.
+Printed: replayed 36 safe constants (28 theorem declarations including auxiliaries), excluded 7 unsafe/partial.
 Kernel replay passed.
-Mutated claim lines: [3004, 5057, 5061, 5073, 5103, 5109, 5120, 5130, 5162]
-Negative control rejected at: 3004, 5062, 5064, 5082, 5104, 5116, 5124, 5142, 5164, 5285
-Stronger minimum alone rejected on line 5281
+Mutated claim lines: [3006, 5059, 5063, 5075, 5105, 5111, 5122, 5132, 5164]
+Negative control rejected at: 3006, 5064, 5066, 5084, 5106, 5118, 5126, 5144, 5166, 5287
+Stronger minimum alone rejected on line 5283
 Two altered unit/monoid bounds rejected at: 35, 55, 99
-Two altered simultaneous minima rejected at: 140, 165, 166
+Two altered simultaneous minima rejected at: 140, 165, 166, 262
+Two altered joint counts rejected at: 176, 182, 262
 All Lean checks passed.
 n=1, k=2: rank one on 1 tables and 2 pointed models.
 n=1, k=3: rank one on 1 tables and 3 pointed models.
@@ -90,6 +91,11 @@ One-way simulations without loading the Lean tables:
   (0, 0, 4) -> (1, 0, 0), all terms, 8 source types, 15 target types
   (1, 0, 0) -> (4, 0, 1), height <= 1, 8 source types, 9 target types
   (0, 0, 4) -> (1, 0, 0), height <= 1, 7 source types, 8 target types
+Semigroup 8: displayed formula on all 529984 pairs; rank-zero obstruction verified.
+Semigroup 9: displayed formula on all 998001 pairs; rank-zero obstruction verified.
+Semigroup 10: displayed formula on all 1768900 pairs; rank-zero obstruction verified.
+Semigroup 11: displayed formula on all 2982529 pairs; rank-zero obstruction verified.
+Semigroup 12: displayed formula on all 4822416 pairs; rank-zero obstruction verified.
 One-sided units: 746 tables with cap (714 nonassociative), 19162 pointed tests, both orientations.
 Seven: cap 2, 2186 inputs, 11 diagrams on each side, 58 moves outside the common rule per side.
 Seven: cap 3, 16383 inputs, 16 diagrams on each side, 333 moves outside the common rule per side.

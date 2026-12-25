@@ -55,7 +55,7 @@ def main (args : List String) : IO Unit := do
             "Economy.Charts.shallowNo", "Economy.Charts.simulation", "Economy.monotone",
             "Economy.basic", "Economy.bothSigns", "Economy.shallowSigns", "Economy.uniformLower",
             "Economy.fourthTrade", "Economy.fixedCap", "Economy.uniformCaps", "Economy.printed",
-            "ToRecognizeOne.quantifiers", "QuantifierAudit.preserves", "QuantifierAudit.display",
+            "ToRecognizeOne.quantifiers", "ToRecognizeOne.joint23", "QuantifierAudit.preserves", "QuantifierAudit.display",
             "QuantifierAudit.spellings", "QuantifierAudit.pairMeaning", "QuantifierAudit.transport",
             "QuantifierAudit.printedMinima",
             "Short.marked", "Short.unmarked", "Short.reflect", "Short.recognition",
@@ -63,7 +63,8 @@ def main (args : List String) : IO Unit := do
             "Seven.marked", "Seven.only", "Seven.exactTwo", "ToRecognizeOne.three", "ToRecognizeOne.seven",
             "UnitAudit.rank", "UnitAudit.agreement", "UnitAudit.tests", "UnitAudit.recognition",
             "UnitAudit.meaning", "UnitAudit.seven","TableAudit.table",
-            "Printed.invariant","Printed.model","Printed.bounds","Printed.threeLetters","Printed.sevenLetters"] do
+            "Printed.invariant","Printed.model","Printed.bounds","Printed.threeLetters","Printed.sevenLetters",
+            "Printed.joint23","Printed.renameBest","Printed.adjoined"] do
     let some (.thmInfo _) := env.find? n.toName
       | throw (IO.userError s!"not a checked theorem: {n}")
   IO.println "Kernel replay passed."

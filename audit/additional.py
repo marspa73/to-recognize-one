@@ -106,5 +106,32 @@ def example():
     compare(m,m,(1,0,0),(4,0,1),True)
     compare(m,m,(0,0,4),(1,0,0),True)
 
+def larger_caps():
+    # Here cc=c is the only nonzero product. Stream all pairs without a
+    # quadratic multiplication table. Use the raw counts before capping.
+    for k in range(8,13):
+        base = bags(3,k)
+        def times(x,y):
+            c = x[2]*y[2]
+            return (min(k,sum(x)*sum(y)-c),0,min(k,c))
+        square = {x:times(x,x) for x in base}
+        # Both elements are idempotent, so every one-input term has the
+        # same value as its input. No quantifier-free test separates them.
+        a,b = (1,0,0),(k,0,0)
+        check(square[a]==a and square[b]==b and sum(a)==1!=sum(b), (k,a,b))
+        for x in base:
+            exists,universal = False,True
+            xx = square[x]
+            for y in base:
+                xy,yy = times(x,y),square[y]
+                if xy==y and y!=yy:
+                    exists = True
+                if xy==xx and y!=x and yy!=y and yy!=x:
+                    universal = False
+            check((exists and universal)==(sum(x)==1), (k,x))
+        print(f"Semigroup {k}: displayed formula on all {len(base)**2} pairs; rank-zero obstruction verified.")
+
+
 if __name__=="__main__":
     example()
+    larger_caps()

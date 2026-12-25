@@ -165,6 +165,102 @@ theorem sevenLetters :
   exact ⟨single,⟨fun k hk => (single k hk).1 k rfl,both.2.1,both.2.2.1,
     fun p hp => both.2.2.2 p (fun l e => hp l (Or.inl e))⟩⟩
 
+/-- A single witness attains both minima simultaneously at caps two and three. -/
+theorem joint23 :
+    best RankLower.s (fun k => k = 2 ∨ k = 3) 2 2 QuantifierAudit.pair := by
+  apply carry _ (by intro k hk; rcases hk with rfl | rfl <;> decide)
+  have h₂ : QuantifierAudit.optimal (fun l => l = 2) 2 2 QuantifierAudit.pair :=
+    QuantifierAudit.oneCap 2 (by decide)
+  have h₃ : QuantifierAudit.optimal (fun l => l = 3) 2 2 QuantifierAudit.pair :=
+    QuantifierAudit.oneCap 3 (by decide)
+  refine ⟨?_, h₂.2.1, h₂.2.2.1, ?_⟩
+  · intro k hk
+    rcases hk with rfl | rfl
+    · exact h₂.1 2 rfl
+    · exact h₃.1 3 rfl
+  · intro p hp
+    exact h₂.2.2.2 p (fun l hl => hp l (Or.inl hl))
+
+/- Relabelling the alphabet transports the convolution, the total mass and
+   every formula, including the competitors in both lower bounds. -/
+section
+open scoped Classical
+variable {S : Type u} {T : Type v} {s : Op S} {t : Op T}
+  {f : S → T} {g : T → S} {k : Nat}
+
+private def relabel (h : isom s t f g) (X : M S k) : M T k := by
+  refine ⟨fun j => X.val (g j), fun j => X.property.1 (g j), ?_, ?_⟩
+  · obtain ⟨i,hi⟩ := X.property.2.1
+    exact ⟨f i,by change X.val (g (f i)) ≠ 0; rw [h.1]; exact hi⟩
+  · obtain ⟨I,hi⟩ := X.property.2.2
+    exact ⟨I.map f,fun j hj => List.mem_map.mpr ⟨g j,hi _ hj,h.2.1 j⟩⟩
+
+private theorem renameList (h : isom s t f g) (X : M S k) {I : List S}
+    (hi : enumerates X I) : enumerates (relabel h X) (I.map f) := by
+  constructor
+  · have nd := hi.1
+    clear hi
+    induction I with
+    | nil => exact List.nodup_nil
+    | cons a l ih =>
+      obtain ⟨ha,hl⟩ := List.nodup_cons.mp nd
+      refine List.nodup_cons.mpr ⟨?_,ih hl⟩
+      intro he
+      obtain ⟨b,hb,e⟩ := List.mem_map.mp he
+      exact ha (h.inj e ▸ hb)
+  · intro j
+    rw [List.mem_map]
+    change _ ↔ 0 < X.val (g j)
+    rw [← hi.2]
+    constructor
+    · rintro ⟨a,ha,rfl⟩
+      rw [h.1]
+      exact ha
+    · exact fun hj => ⟨g j,hj,h.2.1 j⟩
+
+private theorem inverse (h : isom s t f g) : isom t s g f :=
+  ⟨h.2.1,h.1,fun i j => h.inj (by rw [h.2.1,h.2.2,h.2.1,h.2.1])⟩
+
+private theorem liftIso (h : isom s t f g) (pos : 0 < k)
+    {m : Op (M S k)} {n : Op (M T k)} (hm : convolution s m) (hn : convolution t n) :
+    isom m n (relabel h) (relabel (inverse h)) := by
+  refine ⟨fun X => Subtype.ext (funext (fun i => congrArg X.val (h.1 i))),
+          fun Y => Subtype.ext (funext (fun j => congrArg Y.val (h.2.1 j))), ?_⟩
+  intro X Y
+  apply Subtype.ext
+  funext r
+  have hi := has_support pos X
+  have hj := has_support pos Y
+  change (m X Y).val (g r) = _
+  rw [hm X Y _ _ _ hi hj,hn _ _ _ _ _ (renameList h X hi) (renameList h Y hj)]
+  have eq (i j : S) : t (f i) (f j) = r ↔ s i j = g r := by
+    rw [← h.2.2]
+    exact ⟨fun e => by rw [← e,h.1],fun e => by rw [e,h.2.1]⟩
+  simp only [List.map_map,Function.comp_def,eq,relabel,h.1]
+
+private theorem pull (h : isom s t f g) (pos : 0 < k) {q : Form 1}
+    (w : works t k q) : works s k q := by
+  intro m hm X I hi
+  obtain ⟨i,_⟩ := X.property.2.1
+  obtain ⟨n,hn⟩ := exists_product pos t ⟨f i⟩
+  refine (invariant (liftIso h pos hm hn) q (fun _ => X)).symm.trans ?_
+  have a := w n hn _ _ (renameList h X hi)
+  simpa only [List.map_map,Function.comp_def,relabel,h.1] using a
+
+theorem renameBest (h : isom s t f g) {K : Nat → Prop} (pos : ∀ k, K k → 0 < k)
+    {r n : Nat} {q : Form 1} (w : best s K r n q) : best t K r n q :=
+  ⟨fun k hk => pull (inverse h) (pos k hk) (w.1 k hk),w.2.1,w.2.2.1,
+   fun p hp => w.2.2.2 p (fun k hk => pull h (pos k hk) (hp k hk))⟩
+end
+
+/-- The literal disjoint sum of the three letters and the four powers with u⁴ = u³. -/
+theorem adjoined :
+    (∀ k, k=2 ∨ k=3 → best TableAudit.times (fun l => l=k) 2 2 UnitAudit.two) ∧
+    best TableAudit.times (fun k => k=2 ∨ k=3) 2 2 UnitAudit.two := by
+  have h : isom Seven.s TableAudit.times TableAudit.name TableAudit.code := TableAudit.table
+  exact ⟨fun k hk => renameBest h (by intros; omega) (sevenLetters.1 k hk),
+    renameBest h (by intros; omega) sevenLetters.2⟩
+
 #print axioms invariant
 #print axioms sum
 #print axioms model
@@ -172,5 +268,8 @@ theorem sevenLetters :
 #print axioms equivalent
 #print axioms threeLetters
 #print axioms sevenLetters
+#print axioms joint23
+#print axioms renameBest
+#print axioms adjoined
 end
 end Printed

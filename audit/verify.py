@@ -24,17 +24,17 @@ def check(b, msg):
 def digest(b):
     return hashlib.sha256(b).hexdigest()
 
-check(digest(pdf.read_bytes()) == "15c04896462b5c25d87bab35b0d60c68208694c9cf9ffc6c55a404195cb401a0", "PDF hash")
+check(digest(pdf.read_bytes()) == "48448ae7430062bacbf0e777b9cbbf7c611226b10c0194db9825c173526885c9", "PDF hash")
 doc = PdfReader(pdf)
 check(len(doc.pages) == 1 and list(doc.attachments) == [src], "PDF structure")
 data, = doc.attachments[src]
 anns = [x.get_object() for x in doc.pages[0]["/Annots"]]
 note, = [a["/FS"] for a in anns if a["/Subtype"] == "/FileAttachment"]
 check(note["/F"] == src and note["/EF"]["/F"].get_data() == data == (paper/src).read_bytes(), "proof differs")
-check(digest(data) == "a4f4d6ea86c909a5b7f7b7e800c8db6cd31746a596c940c9a9580898087f4b36", "Lean hash")
+check(digest(data) == "1c4a1263299a5d45b7cef0299a8b5de100415397ba716dd8dac45a1b6709dda6", "Lean hash")
 print("One page. Proof annotation = named attachment = standalone Lean file.", flush=True)
 print("Attachment:", len(data), "bytes", digest(data), flush=True)
-reports = {"ToRecognizeOne":321, "Domain":4, "Logic":4, "Paper":9, "Units":2, "Groups":3, "RankOne":7, "FiniteAudit":6, "SharpCases":6, "Infinite":16, "Symmetry":6, "Joint":4, "Exact":7, "Small":9, "QuantifierAudit":6, "UnitAudit":6, "TableAudit":1, "Printed":7}
+reports = {"ToRecognizeOne":322, "Domain":4, "Logic":4, "Paper":9, "Units":2, "Groups":3, "RankOne":7, "FiniteAudit":6, "SharpCases":6, "Infinite":16, "Symmetry":6, "Joint":4, "Exact":7, "Small":9, "QuantifierAudit":6, "UnitAudit":6, "TableAudit":1, "Printed":10}
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 
 with TemporaryDirectory(prefix="rank-audit-") as d:
@@ -67,11 +67,12 @@ with TemporaryDirectory(prefix="rank-audit-") as d:
                 used.update(match[2].split(", "))
         check(used <= allowed, used)
         if mod == "ToRecognizeOne":
-            check({"ToRecognizeOne."+i for i in ("recognition","obstruction","recovery","sharp","finiteRecognition","twoOnThree","rankFour","spectrum","exactRank","quantifiers","three","seven")} <= names, names)
+            check({"ToRecognizeOne."+i for i in ("recognition","obstruction","recovery","sharp","finiteRecognition","twoOnThree","rankFour","spectrum","exactRank","quantifiers","joint23","three","seven")} <= names, names)
         if mod == "QuantifierAudit":
             check({"QuantifierAudit.display", "QuantifierAudit.printedMinima"} <= names, names)
         if mod == "Printed":
-            check({"Printed.bounds","Printed.threeLetters","Printed.sevenLetters","Printed.model"}<=names,names)
+            check({"Printed.bounds","Printed.threeLetters","Printed.sevenLetters","Printed.model",
+                   "Printed.joint23","Printed.renameBest","Printed.adjoined"}<=names,names)
         if mod == "TableAudit":
             check(names=={"TableAudit.table"},names)
         if mod == "UnitAudit":
@@ -87,10 +88,10 @@ with TemporaryDirectory(prefix="rank-audit-") as d:
 
     # Reject changed claims on an ephemeral copy. The proof of rank five
     # should not accidentally survive a replacement of five by four.
-    # The ten original mutations concern the unchanged prefix only.
-    # The complete attachment, including both new blocks, was replayed above.
+    # The ten original mutations concern a hash-pinned prefix only.
+    # The complete attachment was replayed above.
     prefix = data.decode("utf-8").split("/-! A rank-two test separating idempotent letters",1)[0].rstrip()+"\n"
-    check(digest(prefix.encode()) == "b5db2160b9e661ae6f21411c20afaa730624419335811752c6a7df78df33db40",
+    check(digest(prefix.encode()) == "bc8fe13b7f0f493b68dee52ac28c318199d7c7f261b489a44761042ae4c9ccec",
           "prefix differs")
     lines = prefix.splitlines()
     last = next(i for i,t in enumerate(lines) if t == "namespace ToRecognizeOne")
@@ -155,8 +156,22 @@ with TemporaryDirectory(prefix="rank-audit-") as d:
                               cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                               encoding="utf-8")
     loc = re.findall(r"BadPrinted\.lean:(\d+):\d+: error:", rejected.stdout)
-    check(rejected.returncode != 0 and sorted(set(map(int,loc))) == [140,165,166],rejected.stdout)
+    # Changing sevenLetters also breaks its use in adjoined.
+    check(rejected.returncode != 0 and sorted(set(map(int,loc))) == [140,165,166,262],rejected.stdout)
     print("Two altered simultaneous minima rejected at:", ", ".join(loc), flush=True)
+    # Mutate the two new statements independently of the original controls.
+    printed = (work/"Printed.lean").read_text("utf8")
+    for claim in ("best RankLower.s (fun k => k = 2 ∨ k = 3) 2 2",
+                  "best TableAudit.times (fun k => k=2 ∨ k=3) 2 2"):
+        check(printed.count(claim) == 1, claim)
+        printed = printed.replace(claim, claim[:-1]+"1")
+    (work/"BadTransport.lean").write_bytes(printed.encode())
+    rejected = subprocess.run([lean,"-j1","-t0","-DwarningAsError=true","BadTransport.lean"],
+                              cwd=work, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              encoding="utf-8")
+    loc = re.findall(r"BadTransport\.lean:(\d+):\d+: error:", rejected.stdout)
+    check(rejected.returncode != 0 and sorted(set(map(int,loc))) == [176,182,262], rejected.stdout)
+    print("Two altered joint counts rejected at:", ", ".join(loc), flush=True)
 print("All Lean checks passed.", flush=True)
 subprocess.run([sys.executable, "-B", "-X", "utf8", str(root/"finite.py")], check=True)
 subprocess.run([sys.executable, "-B", "-X", "utf8", str(root/"additional.py")], check=True)
